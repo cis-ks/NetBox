@@ -48,12 +48,32 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 
     public function first(): object|null
     {
-        if (property_exists($this->data, 'results')) {
-            return array_slice($this->data->results, 0, 1)[0];
+        $data = null;
+
+        if (
+            property_exists($this->data, 'results')
+            && is_array($this->data->results)
+            && count($this->data->results) > 0
+        ) {
+            $data = array_values($this->data->results)[0];
         } elseif (is_object($this->data) && !property_exists($this->data, 'error')) {
-            return $this->data;
+            $data = $this->data;
         }
-        return null;
+        return $data;
+    }
+
+    public function take(int $count, int $offset = 0): array|null
+    {
+        $data = [];
+
+        if (
+            property_exists($this->data, 'results')
+            && is_array($this->data->results)
+        ) {
+            $data = array_slice($this->data->results, $offset, $count);
+        }
+
+        return empty($data) ? null : $data;
     }
 
     public function get(int $key): object|null
