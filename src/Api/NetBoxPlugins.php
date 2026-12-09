@@ -21,21 +21,24 @@ class NetBoxPlugins
             $this->plugin = $this->getFormattedPath($function);
             $this->delimiter = array_shift($parameters) ?: '-';
             return $this;
-        } elseif (!preg_match('/^([a-z][a-zA-Z]+)(ById?)?(|Create|Patch|Put|Delete)$/', $function, $functionParts)) {
+        } elseif (!preg_match('/^([a-z][a-zA-Z]+?)(ById)?(Create|Patch|Put|Delete)?$/', $function, $functionParts)) {
             throw new BadFunctionCallException('Invalid Function Name.');
         }
 
         $method = $this->getFormattedPath($functionParts[1]);
+        // Nicht teilnehmende Gruppen liefert preg_match als '' (oder lässt sie am Ende weg).
+        $byId = ($functionParts[2] ?? '') !== '';
+        $action = $functionParts[3] ?? '';
 
-        return array_key_exists(2, $functionParts)
-            ? match ($functionParts[3]) {
+        return $byId
+            ? match ($action) {
                 'Create' => $this->byIdCreate($method, ...$parameters),
                 'Put' => $this->byIdPut($method, ...$parameters),
                 'Patch' => $this->byIdPatch($method, ...$parameters),
                 'Delete' => $this->byIdDelete($method, ...$parameters),
                 default => $this->byIdGet($method, ...$parameters),
             }
-            : match ($functionParts[3]) {
+            : match ($action) {
                 'Create' => $this->create($method, ...$parameters),
                 'Put' => $this->put($method, ...$parameters),
                 'Patch' => $this->patch($method, ...$parameters),
@@ -51,11 +54,11 @@ class NetBoxPlugins
 
     protected function getFormattedPath(string $function): string
     {
-        return preg_replace_callback(
+        return strtolower(preg_replace_callback(
             '/([a-z])([A-Z])/',
             fn ($m) => sprintf('%s%s%s', $m[1], $this->delimiter, $m[2]),
             $function
-        );
+        ));
     }
 
     protected function get(string $method, array $parameters = []): NetBoxResult|null

@@ -12,7 +12,7 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 {
     private string $body;
     private int $position = 0;
-    private object|null $data = null;
+    private object|array|null $data = null;
     private int $statusCode;
 
     public function __construct(
