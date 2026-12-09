@@ -36,58 +36,41 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
         return $this->statusCode;
     }
 
+    /**
+     * Liefert die Ergebnisse immer als Liste:
+     * - JSON-Array => das Array selbst
+     * - Paginierte Antwort => $data->results
+     * - Einzelnes Objekt (kein Fehler) => [$data]
+     * - Fehler / keine Daten => []
+     */
     public function getResults(): array
     {
-        if (property_exists($this->data, 'results')) {
-            return $this->data->results;
-        } elseif (is_object($this->data) && !property_exists($this->data, 'error')) {
-            return [$this->data];
-        }
-        return [];
+        return match (true) {
+            is_array($this->data) => $this->data,
+            $this->hasResultList() => $this->data->results,
+            is_object($this->data) && !$this->hasError() => [$this->data],
+            default => [],
+        };
     }
 
-    public function first(): object|null
+    public function first(): mixed
     {
-        $data = null;
-
-        if (
-            property_exists($this->data, 'results')
-            && is_array($this->data->results)
-            && count($this->data->results) > 0
-        ) {
-            $data = array_values($this->data->results)[0];
-        } elseif (is_object($this->data) && !property_exists($this->data, 'error')) {
-            $data = $this->data;
-        }
-        return $data;
+        return array_values($this->getResults())[0] ?? null;
     }
 
     public function take(int $count, int $offset = 0): array|null
     {
-        $data = [];
-
-        if (
-            property_exists($this->data, 'results')
-            && is_array($this->data->results)
-        ) {
-            $data = array_slice($this->data->results, $offset, $count);
-        }
-
-        return empty($data) ? null : $data;
+        return array_slice($this->getResults(), $offset, $count) ?: null;
     }
 
-    public function get(int $key): object|null
+    public function get(int $key): mixed
     {
         return $this->offsetGet($key);
     }
 
-    public function last(): object|null
+    public function last(): mixed
     {
-        if (property_exists($this->data, 'results')) {
-            return array_slice($this->data->results, -1, 1)[0];
-        } else {
-            return null;
-        }
+        return array_slice($this->getResults(), -1)[0] ?? null;
     }
 
     public function hasError(): bool
@@ -97,11 +80,7 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 
     public function getError(): mixed
     {
-        if ($this->hasError()) {
-            return $this->data->error;
-        } else {
-            return null;
-        }
+        return $this->hasError() ? $this->data->error : null;
     }
 
     public function getEndpoint(): string
@@ -111,18 +90,12 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 
     public function current(): mixed
     {
-        if (property_exists($this->data, 'results')) {
-            return $this->data->results[$this->position];
-        } else {
-            return $this->data;
-        }
+        return $this->offsetGet($this->position);
     }
 
     public function next(): void
     {
-        if (property_exists($this->data, 'results')) {
-            ++$this->position;
-        }
+        ++$this->position;
     }
 
     #[ReturnTypeWillChange]
@@ -133,11 +106,7 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 
     public function valid(): bool
     {
-        if (property_exists($this->data, 'results')) {
-            return isset($this->data->results[$this->position]);
-        } else {
-            return is_object($this->data);
-        }
+        return $this->offsetExists($this->position);
     }
 
     public function rewind(): void
@@ -147,26 +116,20 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 
     public function offsetExists(mixed $offset): bool
     {
-        if (property_exists($this->data, 'results')) {
-            return isset($this->data->results[$offset]);
-        } else {
-            return $offset === 0;
-        }
+        return isset($this->getResults()[$offset]);
     }
 
     public function offsetGet(mixed $offset): mixed
     {
-        if (property_exists($this->data, 'results')) {
-            return $this->data->results[$offset];
-        } else {
-            return $this->data;
-        }
+        return $this->getResults()[$offset] ?? null;
     }
 
     public function offsetSet(mixed $offset, mixed $value): void
     {
-        if (property_exists($this->data, 'results')) {
-            $this->data->results[$offset] = $value;
+        if (is_array($this->data)) {
+            $offset === null ? $this->data[] = $value : $this->data[$offset] = $value;
+        } elseif ($this->hasResultList()) {
+            $offset === null ? $this->data->results[] = $value : $this->data->results[$offset] = $value;
         } elseif ($offset === 0 && is_object($value)) {
             $this->data = $value;
         }
@@ -174,18 +137,25 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
 
     public function offsetUnset(mixed $offset): void
     {
-        if (property_exists($this->data, 'results') && isset($this->data->results[$offset])) {
+        if (is_array($this->data)) {
+            unset($this->data[$offset]);
+        } elseif ($this->hasResultList()) {
             unset($this->data->results[$offset]);
         }
     }
 
     public function count(): int
     {
-        if (property_exists($this->data, 'count')) {
-            return $this->data->count;
-        } elseif (is_object($this->data) && !property_exists($this->data, 'error')) {
-            return 1;
-        }
-        return 0;
+        // Bei paginierten Antworten die Gesamtanzahl laut NetBox, sonst die Anzahl der Ergebnisse.
+        return is_object($this->data) && property_exists($this->data, 'count')
+            ? $this->data->count
+            : count($this->getResults());
+    }
+
+    private function hasResultList(): bool
+    {
+        return is_object($this->data)
+            && property_exists($this->data, 'results')
+            && is_array($this->data->results);
     }
 }
