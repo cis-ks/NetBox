@@ -68,6 +68,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CABLE_BUNDLES, $parameters);
     }
 
+    public function cableBundlesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CABLE_BUNDLES, $parameters);
+    }
+
     public function cableBundlesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CABLE_BUNDLES, $parameters);
@@ -93,6 +98,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CABLE_BUNDLES, $parameters, $id);
     }
 
+    public function cableBundlesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CABLE_BUNDLES, $parameters, $id);
+    }
+
     public function cableBundlesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CABLE_BUNDLES, $parameters, $id);
@@ -115,9 +125,19 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CABLE_TERMINATIONS, $parameters);
     }
 
+    public function cableTerminationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CABLE_TERMINATIONS, $parameters);
+    }
+
     public function cableTerminationsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CABLE_TERMINATIONS, $parameters, $id);
+    }
+
+    public function cableTerminationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CABLE_TERMINATIONS, $parameters, $id);
     }
     #endregion cableTerminations
 
@@ -125,6 +145,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function cables(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CABLES, $parameters);
+    }
+
+    public function cablesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CABLES, $parameters);
     }
 
     public function cablesCreate(...$parameters): NetBoxResult|null
@@ -152,6 +177,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CABLES, $parameters, $id);
     }
 
+    public function cablesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CABLES, $parameters, $id);
+    }
+
     public function cablesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CABLES, $parameters, $id);
@@ -173,12 +203,22 @@ class NetBoxDcim extends NetBoxApiAbstract
     {
         return $this->doCall('get', self::CONNECTED_DEVICE, $parameters);
     }
+
+    public function connectedDeviceOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONNECTED_DEVICE, $parameters);
+    }
     #endregion connectedDevice
 
     #region consolePortTemplates
     public function consolePortTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONSOLE_PORT_TEMPLATES, $parameters);
+    }
+
+    public function consolePortTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_PORT_TEMPLATES, $parameters);
     }
 
     public function consolePortTemplatesCreate(...$parameters): NetBoxResult|null
@@ -206,6 +246,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CONSOLE_PORT_TEMPLATES, $parameters, $id);
     }
 
+    public function consolePortTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_PORT_TEMPLATES, $parameters, $id);
+    }
+
     public function consolePortTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CONSOLE_PORT_TEMPLATES, $parameters, $id);
@@ -226,6 +271,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function consolePorts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONSOLE_PORTS, $parameters);
+    }
+
+    public function consolePortsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_PORTS, $parameters);
     }
 
     public function consolePortsCreate(...$parameters): NetBoxResult|null
@@ -251,6 +301,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function consolePortsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONSOLE_PORTS, $parameters, $id);
+    }
+
+    public function consolePortsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_PORTS, $parameters, $id);
     }
 
     public function consolePortsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -280,6 +335,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CONSOLE_SERVER_PORT_TEMPLATES, $parameters);
     }
 
+    public function consoleServerPortTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_SERVER_PORT_TEMPLATES, $parameters);
+    }
+
     public function consoleServerPortTemplatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CONSOLE_SERVER_PORT_TEMPLATES, $parameters);
@@ -305,6 +365,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::CONSOLE_SERVER_PORT_TEMPLATES, $parameters, $id);
     }
 
+    public function consoleServerPortTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_SERVER_PORT_TEMPLATES, $parameters, $id);
+    }
+
     public function consoleServerPortTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CONSOLE_SERVER_PORT_TEMPLATES, $parameters, $id);
@@ -325,6 +390,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function consoleServerPorts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONSOLE_SERVER_PORTS, $parameters);
+    }
+
+    public function consoleServerPortsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_SERVER_PORTS, $parameters);
     }
 
     public function consoleServerPortsCreate(...$parameters): NetBoxResult|null
@@ -350,6 +420,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function consoleServerPortsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONSOLE_SERVER_PORTS, $parameters, $id);
+    }
+
+    public function consoleServerPortsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONSOLE_SERVER_PORTS, $parameters, $id);
     }
 
     public function consoleServerPortsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -379,6 +454,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_FEEDS, $parameters);
     }
 
+    public function coolingFeedsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_FEEDS, $parameters);
+    }
+
     public function coolingFeedsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::COOLING_FEEDS, $parameters);
@@ -404,6 +484,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_FEEDS, $parameters, $id);
     }
 
+    public function coolingFeedsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_FEEDS, $parameters, $id);
+    }
+
     public function coolingFeedsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::COOLING_FEEDS, $parameters, $id);
@@ -424,6 +509,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function coolingIntakeTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::COOLING_INTAKE_TEMPLATES, $parameters);
+    }
+
+    public function coolingIntakeTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_INTAKE_TEMPLATES, $parameters);
     }
 
     public function coolingIntakeTemplatesCreate(...$parameters): NetBoxResult|null
@@ -451,6 +541,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_INTAKE_TEMPLATES, $parameters, $id);
     }
 
+    public function coolingIntakeTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_INTAKE_TEMPLATES, $parameters, $id);
+    }
+
     public function coolingIntakeTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::COOLING_INTAKE_TEMPLATES, $parameters, $id);
@@ -471,6 +566,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function coolingIntakes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::COOLING_INTAKES, $parameters);
+    }
+
+    public function coolingIntakesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_INTAKES, $parameters);
     }
 
     public function coolingIntakesCreate(...$parameters): NetBoxResult|null
@@ -498,6 +598,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_INTAKES, $parameters, $id);
     }
 
+    public function coolingIntakesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_INTAKES, $parameters, $id);
+    }
+
     public function coolingIntakesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::COOLING_INTAKES, $parameters, $id);
@@ -518,6 +623,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function coolingOutflowTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::COOLING_OUTFLOW_TEMPLATES, $parameters);
+    }
+
+    public function coolingOutflowTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_OUTFLOW_TEMPLATES, $parameters);
     }
 
     public function coolingOutflowTemplatesCreate(...$parameters): NetBoxResult|null
@@ -545,6 +655,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_OUTFLOW_TEMPLATES, $parameters, $id);
     }
 
+    public function coolingOutflowTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_OUTFLOW_TEMPLATES, $parameters, $id);
+    }
+
     public function coolingOutflowTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::COOLING_OUTFLOW_TEMPLATES, $parameters, $id);
@@ -565,6 +680,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function coolingOutflows(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::COOLING_OUTFLOWS, $parameters);
+    }
+
+    public function coolingOutflowsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_OUTFLOWS, $parameters);
     }
 
     public function coolingOutflowsCreate(...$parameters): NetBoxResult|null
@@ -592,6 +712,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_OUTFLOWS, $parameters, $id);
     }
 
+    public function coolingOutflowsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_OUTFLOWS, $parameters, $id);
+    }
+
     public function coolingOutflowsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::COOLING_OUTFLOWS, $parameters, $id);
@@ -612,6 +737,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function coolingSources(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::COOLING_SOURCES, $parameters);
+    }
+
+    public function coolingSourcesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_SOURCES, $parameters);
     }
 
     public function coolingSourcesCreate(...$parameters): NetBoxResult|null
@@ -639,6 +769,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::COOLING_SOURCES, $parameters, $id);
     }
 
+    public function coolingSourcesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::COOLING_SOURCES, $parameters, $id);
+    }
+
     public function coolingSourcesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::COOLING_SOURCES, $parameters, $id);
@@ -659,6 +794,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function deviceBayTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DEVICE_BAY_TEMPLATES, $parameters);
+    }
+
+    public function deviceBayTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_BAY_TEMPLATES, $parameters);
     }
 
     public function deviceBayTemplatesCreate(...$parameters): NetBoxResult|null
@@ -686,6 +826,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::DEVICE_BAY_TEMPLATES, $parameters, $id);
     }
 
+    public function deviceBayTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_BAY_TEMPLATES, $parameters, $id);
+    }
+
     public function deviceBayTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::DEVICE_BAY_TEMPLATES, $parameters, $id);
@@ -706,6 +851,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function deviceBays(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DEVICE_BAYS, $parameters);
+    }
+
+    public function deviceBaysOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_BAYS, $parameters);
     }
 
     public function deviceBaysCreate(...$parameters): NetBoxResult|null
@@ -733,6 +883,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::DEVICE_BAYS, $parameters, $id);
     }
 
+    public function deviceBaysByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_BAYS, $parameters, $id);
+    }
+
     public function deviceBaysByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::DEVICE_BAYS, $parameters, $id);
@@ -753,6 +908,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function deviceRoles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DEVICE_ROLES, $parameters);
+    }
+
+    public function deviceRolesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_ROLES, $parameters);
     }
 
     public function deviceRolesCreate(...$parameters): NetBoxResult|null
@@ -780,6 +940,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::DEVICE_ROLES, $parameters, $id);
     }
 
+    public function deviceRolesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_ROLES, $parameters, $id);
+    }
+
     public function deviceRolesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::DEVICE_ROLES, $parameters, $id);
@@ -800,6 +965,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function deviceTypes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DEVICE_TYPES, $parameters);
+    }
+
+    public function deviceTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_TYPES, $parameters);
     }
 
     public function deviceTypesCreate(...$parameters): NetBoxResult|null
@@ -827,6 +997,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::DEVICE_TYPES, $parameters, $id);
     }
 
+    public function deviceTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICE_TYPES, $parameters, $id);
+    }
+
     public function deviceTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::DEVICE_TYPES, $parameters, $id);
@@ -847,6 +1022,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function devices(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DEVICES, $parameters);
+    }
+
+    public function devicesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICES, $parameters);
     }
 
     public function devicesCreate(...$parameters): NetBoxResult|null
@@ -872,6 +1052,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function devicesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DEVICES, $parameters, $id);
+    }
+
+    public function devicesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DEVICES, $parameters, $id);
     }
 
     public function devicesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -901,6 +1086,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::FRONT_PORT_TEMPLATES, $parameters);
     }
 
+    public function frontPortTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FRONT_PORT_TEMPLATES, $parameters);
+    }
+
     public function frontPortTemplatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::FRONT_PORT_TEMPLATES, $parameters);
@@ -926,6 +1116,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::FRONT_PORT_TEMPLATES, $parameters, $id);
     }
 
+    public function frontPortTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FRONT_PORT_TEMPLATES, $parameters, $id);
+    }
+
     public function frontPortTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::FRONT_PORT_TEMPLATES, $parameters, $id);
@@ -946,6 +1141,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function frontPorts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::FRONT_PORTS, $parameters);
+    }
+
+    public function frontPortsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FRONT_PORTS, $parameters);
     }
 
     public function frontPortsCreate(...$parameters): NetBoxResult|null
@@ -971,6 +1171,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function frontPortsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::FRONT_PORTS, $parameters, $id);
+    }
+
+    public function frontPortsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FRONT_PORTS, $parameters, $id);
     }
 
     public function frontPortsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -1000,6 +1205,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::INTERFACE_TEMPLATES, $parameters);
     }
 
+    public function interfaceTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INTERFACE_TEMPLATES, $parameters);
+    }
+
     public function interfaceTemplatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::INTERFACE_TEMPLATES, $parameters);
@@ -1025,6 +1235,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::INTERFACE_TEMPLATES, $parameters, $id);
     }
 
+    public function interfaceTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INTERFACE_TEMPLATES, $parameters, $id);
+    }
+
     public function interfaceTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::INTERFACE_TEMPLATES, $parameters, $id);
@@ -1045,6 +1260,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function interfaces(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::INTERFACES, $parameters);
+    }
+
+    public function interfacesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INTERFACES, $parameters);
     }
 
     public function interfacesCreate(...$parameters): NetBoxResult|null
@@ -1070,6 +1290,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function interfacesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::INTERFACES, $parameters, $id);
+    }
+
+    public function interfacesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INTERFACES, $parameters, $id);
     }
 
     public function interfacesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -1099,6 +1324,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::INVENTORY_ITEM_ROLES, $parameters);
     }
 
+    public function inventoryItemRolesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INVENTORY_ITEM_ROLES, $parameters);
+    }
+
     public function inventoryItemRolesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::INVENTORY_ITEM_ROLES, $parameters);
@@ -1124,6 +1354,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::INVENTORY_ITEM_ROLES, $parameters, $id);
     }
 
+    public function inventoryItemRolesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INVENTORY_ITEM_ROLES, $parameters, $id);
+    }
+
     public function inventoryItemRolesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::INVENTORY_ITEM_ROLES, $parameters, $id);
@@ -1144,6 +1379,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function inventoryItemTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::INVENTORY_ITEM_TEMPLATES, $parameters);
+    }
+
+    public function inventoryItemTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INVENTORY_ITEM_TEMPLATES, $parameters);
     }
 
     public function inventoryItemTemplatesCreate(...$parameters): NetBoxResult|null
@@ -1171,6 +1411,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::INVENTORY_ITEM_TEMPLATES, $parameters, $id);
     }
 
+    public function inventoryItemTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INVENTORY_ITEM_TEMPLATES, $parameters, $id);
+    }
+
     public function inventoryItemTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::INVENTORY_ITEM_TEMPLATES, $parameters, $id);
@@ -1191,6 +1436,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function inventoryItems(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::INVENTORY_ITEMS, $parameters);
+    }
+
+    public function inventoryItemsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INVENTORY_ITEMS, $parameters);
     }
 
     public function inventoryItemsCreate(...$parameters): NetBoxResult|null
@@ -1218,6 +1468,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::INVENTORY_ITEMS, $parameters, $id);
     }
 
+    public function inventoryItemsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INVENTORY_ITEMS, $parameters, $id);
+    }
+
     public function inventoryItemsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::INVENTORY_ITEMS, $parameters, $id);
@@ -1238,6 +1493,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function locations(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::LOCATIONS, $parameters);
+    }
+
+    public function locationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::LOCATIONS, $parameters);
     }
 
     public function locationsCreate(...$parameters): NetBoxResult|null
@@ -1265,6 +1525,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::LOCATIONS, $parameters, $id);
     }
 
+    public function locationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::LOCATIONS, $parameters, $id);
+    }
+
     public function locationsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::LOCATIONS, $parameters, $id);
@@ -1285,6 +1550,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function macAddresses(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MAC_ADDRESSES, $parameters);
+    }
+
+    public function macAddressesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MAC_ADDRESSES, $parameters);
     }
 
     public function macAddressesCreate(...$parameters): NetBoxResult|null
@@ -1312,6 +1582,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MAC_ADDRESSES, $parameters, $id);
     }
 
+    public function macAddressesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MAC_ADDRESSES, $parameters, $id);
+    }
+
     public function macAddressesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MAC_ADDRESSES, $parameters, $id);
@@ -1332,6 +1607,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function manufacturers(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MANUFACTURERS, $parameters);
+    }
+
+    public function manufacturersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MANUFACTURERS, $parameters);
     }
 
     public function manufacturersCreate(...$parameters): NetBoxResult|null
@@ -1359,6 +1639,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MANUFACTURERS, $parameters, $id);
     }
 
+    public function manufacturersByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MANUFACTURERS, $parameters, $id);
+    }
+
     public function manufacturersByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MANUFACTURERS, $parameters, $id);
@@ -1379,6 +1664,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function moduleBayTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MODULE_BAY_TEMPLATES, $parameters);
+    }
+
+    public function moduleBayTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_BAY_TEMPLATES, $parameters);
     }
 
     public function moduleBayTemplatesCreate(...$parameters): NetBoxResult|null
@@ -1406,6 +1696,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MODULE_BAY_TEMPLATES, $parameters, $id);
     }
 
+    public function moduleBayTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_BAY_TEMPLATES, $parameters, $id);
+    }
+
     public function moduleBayTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MODULE_BAY_TEMPLATES, $parameters, $id);
@@ -1426,6 +1721,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function moduleBayTypes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MODULE_BAY_TYPES, $parameters);
+    }
+
+    public function moduleBayTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_BAY_TYPES, $parameters);
     }
 
     public function moduleBayTypesCreate(...$parameters): NetBoxResult|null
@@ -1453,6 +1753,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MODULE_BAY_TYPES, $parameters, $id);
     }
 
+    public function moduleBayTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_BAY_TYPES, $parameters, $id);
+    }
+
     public function moduleBayTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MODULE_BAY_TYPES, $parameters, $id);
@@ -1473,6 +1778,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function moduleBays(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MODULE_BAYS, $parameters);
+    }
+
+    public function moduleBaysOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_BAYS, $parameters);
     }
 
     public function moduleBaysCreate(...$parameters): NetBoxResult|null
@@ -1500,6 +1810,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MODULE_BAYS, $parameters, $id);
     }
 
+    public function moduleBaysByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_BAYS, $parameters, $id);
+    }
+
     public function moduleBaysByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MODULE_BAYS, $parameters, $id);
@@ -1520,6 +1835,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function moduleTypeProfiles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MODULE_TYPE_PROFILES, $parameters);
+    }
+
+    public function moduleTypeProfilesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_TYPE_PROFILES, $parameters);
     }
 
     public function moduleTypeProfilesCreate(...$parameters): NetBoxResult|null
@@ -1547,6 +1867,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MODULE_TYPE_PROFILES, $parameters, $id);
     }
 
+    public function moduleTypeProfilesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_TYPE_PROFILES, $parameters, $id);
+    }
+
     public function moduleTypeProfilesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MODULE_TYPE_PROFILES, $parameters, $id);
@@ -1567,6 +1892,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function moduleTypes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MODULE_TYPES, $parameters);
+    }
+
+    public function moduleTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_TYPES, $parameters);
     }
 
     public function moduleTypesCreate(...$parameters): NetBoxResult|null
@@ -1594,6 +1924,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MODULE_TYPES, $parameters, $id);
     }
 
+    public function moduleTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULE_TYPES, $parameters, $id);
+    }
+
     public function moduleTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MODULE_TYPES, $parameters, $id);
@@ -1614,6 +1949,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function modules(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::MODULES, $parameters);
+    }
+
+    public function modulesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULES, $parameters);
     }
 
     public function modulesCreate(...$parameters): NetBoxResult|null
@@ -1641,6 +1981,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::MODULES, $parameters, $id);
     }
 
+    public function modulesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::MODULES, $parameters, $id);
+    }
+
     public function modulesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::MODULES, $parameters, $id);
@@ -1661,6 +2006,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function platforms(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::PLATFORMS, $parameters);
+    }
+
+    public function platformsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PLATFORMS, $parameters);
     }
 
     public function platformsCreate(...$parameters): NetBoxResult|null
@@ -1688,6 +2038,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::PLATFORMS, $parameters, $id);
     }
 
+    public function platformsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PLATFORMS, $parameters, $id);
+    }
+
     public function platformsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::PLATFORMS, $parameters, $id);
@@ -1708,6 +2063,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerFeeds(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_FEEDS, $parameters);
+    }
+
+    public function powerFeedsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_FEEDS, $parameters);
     }
 
     public function powerFeedsCreate(...$parameters): NetBoxResult|null
@@ -1733,6 +2093,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerFeedsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_FEEDS, $parameters, $id);
+    }
+
+    public function powerFeedsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_FEEDS, $parameters, $id);
     }
 
     public function powerFeedsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -1762,6 +2127,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::POWER_OUTLET_TEMPLATES, $parameters);
     }
 
+    public function powerOutletTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_OUTLET_TEMPLATES, $parameters);
+    }
+
     public function powerOutletTemplatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::POWER_OUTLET_TEMPLATES, $parameters);
@@ -1787,6 +2157,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::POWER_OUTLET_TEMPLATES, $parameters, $id);
     }
 
+    public function powerOutletTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_OUTLET_TEMPLATES, $parameters, $id);
+    }
+
     public function powerOutletTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::POWER_OUTLET_TEMPLATES, $parameters, $id);
@@ -1807,6 +2182,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerOutlets(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_OUTLETS, $parameters);
+    }
+
+    public function powerOutletsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_OUTLETS, $parameters);
     }
 
     public function powerOutletsCreate(...$parameters): NetBoxResult|null
@@ -1832,6 +2212,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerOutletsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_OUTLETS, $parameters, $id);
+    }
+
+    public function powerOutletsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_OUTLETS, $parameters, $id);
     }
 
     public function powerOutletsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -1861,6 +2246,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::POWER_PANELS, $parameters);
     }
 
+    public function powerPanelsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_PANELS, $parameters);
+    }
+
     public function powerPanelsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::POWER_PANELS, $parameters);
@@ -1886,6 +2276,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::POWER_PANELS, $parameters, $id);
     }
 
+    public function powerPanelsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_PANELS, $parameters, $id);
+    }
+
     public function powerPanelsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::POWER_PANELS, $parameters, $id);
@@ -1906,6 +2301,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerPortTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_PORT_TEMPLATES, $parameters);
+    }
+
+    public function powerPortTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_PORT_TEMPLATES, $parameters);
     }
 
     public function powerPortTemplatesCreate(...$parameters): NetBoxResult|null
@@ -1933,6 +2333,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::POWER_PORT_TEMPLATES, $parameters, $id);
     }
 
+    public function powerPortTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_PORT_TEMPLATES, $parameters, $id);
+    }
+
     public function powerPortTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::POWER_PORT_TEMPLATES, $parameters, $id);
@@ -1953,6 +2358,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerPorts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_PORTS, $parameters);
+    }
+
+    public function powerPortsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_PORTS, $parameters);
     }
 
     public function powerPortsCreate(...$parameters): NetBoxResult|null
@@ -1978,6 +2388,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function powerPortsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::POWER_PORTS, $parameters, $id);
+    }
+
+    public function powerPortsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::POWER_PORTS, $parameters, $id);
     }
 
     public function powerPortsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -2007,6 +2422,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::RACK_GROUPS, $parameters);
     }
 
+    public function rackGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_GROUPS, $parameters);
+    }
+
     public function rackGroupsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::RACK_GROUPS, $parameters);
@@ -2032,6 +2452,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::RACK_GROUPS, $parameters, $id);
     }
 
+    public function rackGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_GROUPS, $parameters, $id);
+    }
+
     public function rackGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::RACK_GROUPS, $parameters, $id);
@@ -2052,6 +2477,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function rackReservations(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::RACK_RESERVATIONS, $parameters);
+    }
+
+    public function rackReservationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_RESERVATIONS, $parameters);
     }
 
     public function rackReservationsCreate(...$parameters): NetBoxResult|null
@@ -2079,6 +2509,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::RACK_RESERVATIONS, $parameters, $id);
     }
 
+    public function rackReservationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_RESERVATIONS, $parameters, $id);
+    }
+
     public function rackReservationsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::RACK_RESERVATIONS, $parameters, $id);
@@ -2099,6 +2534,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function rackRoles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::RACK_ROLES, $parameters);
+    }
+
+    public function rackRolesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_ROLES, $parameters);
     }
 
     public function rackRolesCreate(...$parameters): NetBoxResult|null
@@ -2126,6 +2566,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::RACK_ROLES, $parameters, $id);
     }
 
+    public function rackRolesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_ROLES, $parameters, $id);
+    }
+
     public function rackRolesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::RACK_ROLES, $parameters, $id);
@@ -2146,6 +2591,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function rackTypes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::RACK_TYPES, $parameters);
+    }
+
+    public function rackTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_TYPES, $parameters);
     }
 
     public function rackTypesCreate(...$parameters): NetBoxResult|null
@@ -2173,6 +2623,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::RACK_TYPES, $parameters, $id);
     }
 
+    public function rackTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACK_TYPES, $parameters, $id);
+    }
+
     public function rackTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::RACK_TYPES, $parameters, $id);
@@ -2193,6 +2648,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function racks(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::RACKS, $parameters);
+    }
+
+    public function racksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACKS, $parameters);
     }
 
     public function racksCreate(...$parameters): NetBoxResult|null
@@ -2218,6 +2678,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function racksById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::RACKS, $parameters, $id);
+    }
+
+    public function racksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RACKS, $parameters, $id);
     }
 
     public function racksByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -2247,6 +2712,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::REAR_PORT_TEMPLATES, $parameters);
     }
 
+    public function rearPortTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::REAR_PORT_TEMPLATES, $parameters);
+    }
+
     public function rearPortTemplatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::REAR_PORT_TEMPLATES, $parameters);
@@ -2272,6 +2742,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::REAR_PORT_TEMPLATES, $parameters, $id);
     }
 
+    public function rearPortTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::REAR_PORT_TEMPLATES, $parameters, $id);
+    }
+
     public function rearPortTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::REAR_PORT_TEMPLATES, $parameters, $id);
@@ -2292,6 +2767,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function rearPorts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::REAR_PORTS, $parameters);
+    }
+
+    public function rearPortsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::REAR_PORTS, $parameters);
     }
 
     public function rearPortsCreate(...$parameters): NetBoxResult|null
@@ -2317,6 +2797,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function rearPortsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::REAR_PORTS, $parameters, $id);
+    }
+
+    public function rearPortsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::REAR_PORTS, $parameters, $id);
     }
 
     public function rearPortsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -2346,6 +2831,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::REGIONS, $parameters);
     }
 
+    public function regionsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::REGIONS, $parameters);
+    }
+
     public function regionsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::REGIONS, $parameters);
@@ -2371,6 +2861,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::REGIONS, $parameters, $id);
     }
 
+    public function regionsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::REGIONS, $parameters, $id);
+    }
+
     public function regionsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::REGIONS, $parameters, $id);
@@ -2391,6 +2886,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function siteGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SITE_GROUPS, $parameters);
+    }
+
+    public function siteGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SITE_GROUPS, $parameters);
     }
 
     public function siteGroupsCreate(...$parameters): NetBoxResult|null
@@ -2418,6 +2918,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::SITE_GROUPS, $parameters, $id);
     }
 
+    public function siteGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SITE_GROUPS, $parameters, $id);
+    }
+
     public function siteGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::SITE_GROUPS, $parameters, $id);
@@ -2438,6 +2943,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function sites(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SITES, $parameters);
+    }
+
+    public function sitesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SITES, $parameters);
     }
 
     public function sitesCreate(...$parameters): NetBoxResult|null
@@ -2465,6 +2975,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::SITES, $parameters, $id);
     }
 
+    public function sitesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SITES, $parameters, $id);
+    }
+
     public function sitesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::SITES, $parameters, $id);
@@ -2485,6 +3000,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function virtualChassis(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_CHASSIS, $parameters);
+    }
+
+    public function virtualChassisOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CHASSIS, $parameters);
     }
 
     public function virtualChassisCreate(...$parameters): NetBoxResult|null
@@ -2512,6 +3032,11 @@ class NetBoxDcim extends NetBoxApiAbstract
         return $this->doCall('get', self::VIRTUAL_CHASSIS, $parameters, $id);
     }
 
+    public function virtualChassisByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CHASSIS, $parameters, $id);
+    }
+
     public function virtualChassisByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VIRTUAL_CHASSIS, $parameters, $id);
@@ -2532,6 +3057,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function virtualDeviceContexts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_DEVICE_CONTEXTS, $parameters);
+    }
+
+    public function virtualDeviceContextsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_DEVICE_CONTEXTS, $parameters);
     }
 
     public function virtualDeviceContextsCreate(...$parameters): NetBoxResult|null
@@ -2557,6 +3087,11 @@ class NetBoxDcim extends NetBoxApiAbstract
     public function virtualDeviceContextsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_DEVICE_CONTEXTS, $parameters, $id);
+    }
+
+    public function virtualDeviceContextsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_DEVICE_CONTEXTS, $parameters, $id);
     }
 
     public function virtualDeviceContextsByIdPut(int $id, ...$parameters): NetBoxResult|null

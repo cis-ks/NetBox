@@ -24,6 +24,7 @@ class NetBoxApi
     private bool $error = false;
     private string $lastError = '';
     private int $limit = 50;
+    private bool $autoPagination = false;
 
     /**
      * @throws NetBoxMissingAuthenticationException
@@ -36,7 +37,7 @@ class NetBoxApi
         protected string|null   $apiToken = null,
         protected readonly bool $verifySsl = true,
     ) {
-        $this->validateToken();
+        $this->apiToken = NetBoxToken::toAuthorizationHeader($this->apiToken);
 
         if ($this->baseUrl === null) {
             $this->baseUrl = getenv('NETBOX_API_URL', true) ?: null;
@@ -94,12 +95,28 @@ class NetBoxApi
     {
         $this->resetError();
         try {
+            $url = NetBoxUrl::forEndpoint($endpoint, $parameters);
             $response = $this->client->get(sprintf(
                 '%s?%s',
-                $this->getUrl($endpoint, $parameters),
-                http_build_query($parameters + ['limit' => $this->limit])
+                $url,
+                NetBoxUrl::buildQuery($parameters + ['limit' => $this->limit])
             ));
-            return $noResult ? $response : new NetBoxResult($endpoint, $response);
+
+            if ($noResult) {
+                return $response;
+            }
+
+            $result = new NetBoxResult($endpoint, $response);
+
+            if ($this->autoPagination) {
+                $visited = [];
+                while (($next = $result->getNextUrl()) !== null && !isset($visited[$next])) {
+                    $visited[$next] = true;
+                    $result->appendPage(new NetBoxResult($endpoint, $this->client->get(NetBoxUrl::toRelative($next))));
+                }
+            }
+
+            return $result;
         } catch (GuzzleException $e) {
             $this->error = true;
             $this->lastError = $e->getMessage();
@@ -125,7 +142,7 @@ class NetBoxApi
     public function delete(string $endpoint, array $parameters = []): NetBoxResult|null
     {
         if (array_key_exists('id', $parameters)) {
-            $url = $this->getUrl($endpoint, $parameters);
+            $url = NetBoxUrl::forEndpoint($endpoint, $parameters);
             try {
                 return new NetBoxResult($endpoint, $this->client->delete($url));
             } catch (GuzzleException $e) {
@@ -138,10 +155,26 @@ class NetBoxApi
         }
     }
 
+    /**
+     * Sends an OPTIONS request and returns the metadata of the endpoint (name, description,
+     * renders, parses and the writable fields under "actions").
+     */
+    public function options(string $endpoint, array $parameters = []): NetBoxResult|null
+    {
+        $this->resetError();
+        try {
+            return new NetBoxResult($endpoint, $this->client->options(NetBoxUrl::forEndpoint($endpoint, $parameters)));
+        } catch (GuzzleException $e) {
+            $this->error = true;
+            $this->lastError = $e->getMessage();
+            return null;
+        }
+    }
+
     public function graphQl(Query|string $query, array $variables = []): NetBoxGraphQlResult|null
     {
         $data = ['query' => (string) $query];
-        if (count($variables) > 0) {
+        if (!empty($variables)) {
             $data['variables'] = $variables;
         }
 
@@ -177,39 +210,31 @@ class NetBoxApi
         $this->limit = 0;
     }
 
+    /**
+     * Bei aktivierter automatischer Paginierung folgt get() den "next"-Links von NetBox
+     * und liefert alle Datensätze in einem NetBoxResult. Die Seitengröße bestimmt setLimit().
+     */
+    public function setAutoPagination(bool $enabled = true): void
+    {
+        $this->autoPagination = $enabled;
+    }
+
+    public function hasAutoPagination(): bool
+    {
+        return $this->autoPagination;
+    }
+
     private function resetError(): void
     {
         $this->error = false;
         $this->lastError = '';
     }
 
-    private function getUrl(string $endpoint, array &$parameters = []): string
-    {
-        $url = rtrim(sprintf(
-            'api/%s/%s/%s',
-            trim($endpoint, '/'),
-            array_key_exists('id', $parameters) ? $parameters['id'] : '',
-            array_key_exists('id', $parameters) && array_key_exists('submodule', $parameters)
-                ? $parameters['submodule']
-                : ''
-        ), '/') . '/';
-
-        if (array_key_exists('id', $parameters)) {
-            unset($parameters['id']);
-        }
-
-        if (array_key_exists('submodule', $parameters)) {
-            unset($parameters['submodule']);
-        }
-
-        return $url;
-    }
-
     private function requestWithBody(string $method, string $endpoint, array $parameters = []): NetBoxResult|null
     {
         $this->resetError();
         try {
-            $url = $this->getUrl($endpoint, $parameters);
+            $url = NetBoxUrl::forEndpoint($endpoint, $parameters);
             $request = new Request($method, $url);
             /** @noinspection PhpParamsInspection */
             $response = $this->client->sendRequest($request->withBody(Utils::streamFor(json_encode($parameters))));
@@ -220,36 +245,5 @@ class NetBoxApi
         }
 
         return null;
-    }
-
-    /**
-     * @throws NetBoxMissingAuthenticationException
-     * @throws NetBoxInvalidV2TokenFormatException
-     */
-    private function validateToken(): void
-    {
-        if ($this->apiToken === null) {
-            $this->apiToken = getenv('NETBOX_API_TOKEN', true) ?: null;
-
-            if ($this->apiToken === null) {
-                throw new NetBoxMissingAuthenticationException();
-            }
-        }
-
-        if (str_contains($this->apiToken, ' ')) {
-            $token = explode(' ', $this->apiToken)[1];
-        } else {
-            $token = $this->apiToken;
-        }
-
-        if (str_starts_with($token, 'nbt_')) {
-            if (!str_contains($token, '.')) {
-                throw new NetBoxInvalidV2TokenFormatException();
-            }
-
-            $this->apiToken = "Bearer $token";
-        } else {
-            $this->apiToken = "Token $token";
-        }
     }
 }

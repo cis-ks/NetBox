@@ -21,6 +21,11 @@ class NetBoxCore extends NetBoxApiAbstract
     {
         return $this->doCall('get', self::BACKGROUND_QUEUES, $parameters);
     }
+
+    public function backgroundQueuesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::BACKGROUND_QUEUES, $parameters);
+    }
     #endregion backgroundQueues
 
     #region backgroundTasks
@@ -29,9 +34,19 @@ class NetBoxCore extends NetBoxApiAbstract
         return $this->doCall('get', self::BACKGROUND_TASKS, $parameters);
     }
 
+    public function backgroundTasksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::BACKGROUND_TASKS, $parameters);
+    }
+
     public function backgroundTasksById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::BACKGROUND_TASKS, $parameters, $id);
+    }
+
+    public function backgroundTasksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::BACKGROUND_TASKS, $parameters, $id);
     }
 
     public function backgroundTasksByIdDelete(int $id, ...$parameters): NetBoxResult|null
@@ -60,6 +75,11 @@ class NetBoxCore extends NetBoxApiAbstract
     {
         return $this->doCall('get', self::BACKGROUND_WORKERS, $parameters);
     }
+
+    public function backgroundWorkersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::BACKGROUND_WORKERS, $parameters);
+    }
     #endregion backgroundWorkers
 
     #region dataFiles
@@ -68,9 +88,19 @@ class NetBoxCore extends NetBoxApiAbstract
         return $this->doCall('get', self::DATA_FILES, $parameters);
     }
 
+    public function dataFilesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DATA_FILES, $parameters);
+    }
+
     public function dataFilesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DATA_FILES, $parameters, $id);
+    }
+
+    public function dataFilesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DATA_FILES, $parameters, $id);
     }
     #endregion dataFiles
 
@@ -78,6 +108,11 @@ class NetBoxCore extends NetBoxApiAbstract
     public function dataSources(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DATA_SOURCES, $parameters);
+    }
+
+    public function dataSourcesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DATA_SOURCES, $parameters);
     }
 
     public function dataSourcesCreate(...$parameters): NetBoxResult|null
@@ -103,6 +138,11 @@ class NetBoxCore extends NetBoxApiAbstract
     public function dataSourcesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::DATA_SOURCES, $parameters, $id);
+    }
+
+    public function dataSourcesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DATA_SOURCES, $parameters, $id);
     }
 
     public function dataSourcesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -132,9 +172,19 @@ class NetBoxCore extends NetBoxApiAbstract
         return $this->doCall('get', self::JOBS, $parameters);
     }
 
+    public function jobsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::JOBS, $parameters);
+    }
+
     public function jobsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::JOBS, $parameters, $id);
+    }
+
+    public function jobsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::JOBS, $parameters, $id);
     }
     #endregion jobs
 
@@ -144,9 +194,19 @@ class NetBoxCore extends NetBoxApiAbstract
         return $this->doCall('get', self::OBJECT_CHANGES, $parameters);
     }
 
+    public function objectChangesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OBJECT_CHANGES, $parameters);
+    }
+
     public function objectChangesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::OBJECT_CHANGES, $parameters, $id);
+    }
+
+    public function objectChangesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OBJECT_CHANGES, $parameters, $id);
     }
     #endregion objectChanges
 
@@ -156,9 +216,19 @@ class NetBoxCore extends NetBoxApiAbstract
         return $this->doCall('get', self::OBJECT_TYPES, $parameters);
     }
 
+    public function objectTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OBJECT_TYPES, $parameters);
+    }
+
     public function objectTypesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::OBJECT_TYPES, $parameters, $id);
+    }
+
+    public function objectTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OBJECT_TYPES, $parameters, $id);
     }
     #endregion objectTypes
 }

@@ -13,5 +13,10 @@ class NetBoxAuthenticationCheck extends NetBoxApiAbstract
     {
         return $this->doCall('get', self::AUTHENTICATION_CHECK, $parameters);
     }
+
+    public function authenticationCheckOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::AUTHENTICATION_CHECK, $parameters);
+    }
     #endregion authenticationCheck
 }

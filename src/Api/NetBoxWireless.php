@@ -17,6 +17,11 @@ class NetBoxWireless extends NetBoxApiAbstract
         return $this->doCall('get', self::WIRELESS_LAN_GROUPS, $parameters);
     }
 
+    public function wirelessLanGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WIRELESS_LAN_GROUPS, $parameters);
+    }
+
     public function wirelessLanGroupsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::WIRELESS_LAN_GROUPS, $parameters);
@@ -42,6 +47,11 @@ class NetBoxWireless extends NetBoxApiAbstract
         return $this->doCall('get', self::WIRELESS_LAN_GROUPS, $parameters, $id);
     }
 
+    public function wirelessLanGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WIRELESS_LAN_GROUPS, $parameters, $id);
+    }
+
     public function wirelessLanGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::WIRELESS_LAN_GROUPS, $parameters, $id);
@@ -62,6 +72,11 @@ class NetBoxWireless extends NetBoxApiAbstract
     public function wirelessLans(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::WIRELESS_LANS, $parameters);
+    }
+
+    public function wirelessLansOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WIRELESS_LANS, $parameters);
     }
 
     public function wirelessLansCreate(...$parameters): NetBoxResult|null
@@ -89,6 +104,11 @@ class NetBoxWireless extends NetBoxApiAbstract
         return $this->doCall('get', self::WIRELESS_LANS, $parameters, $id);
     }
 
+    public function wirelessLansByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WIRELESS_LANS, $parameters, $id);
+    }
+
     public function wirelessLansByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::WIRELESS_LANS, $parameters, $id);
@@ -109,6 +129,11 @@ class NetBoxWireless extends NetBoxApiAbstract
     public function wirelessLinks(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::WIRELESS_LINKS, $parameters);
+    }
+
+    public function wirelessLinksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WIRELESS_LINKS, $parameters);
     }
 
     public function wirelessLinksCreate(...$parameters): NetBoxResult|null
@@ -134,6 +159,11 @@ class NetBoxWireless extends NetBoxApiAbstract
     public function wirelessLinksById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::WIRELESS_LINKS, $parameters, $id);
+    }
+
+    public function wirelessLinksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WIRELESS_LINKS, $parameters, $id);
     }
 
     public function wirelessLinksByIdPut(int $id, ...$parameters): NetBoxResult|null

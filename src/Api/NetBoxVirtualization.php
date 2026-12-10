@@ -21,6 +21,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::CLUSTER_GROUPS, $parameters);
     }
 
+    public function clusterGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CLUSTER_GROUPS, $parameters);
+    }
+
     public function clusterGroupsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CLUSTER_GROUPS, $parameters);
@@ -46,6 +51,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::CLUSTER_GROUPS, $parameters, $id);
     }
 
+    public function clusterGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CLUSTER_GROUPS, $parameters, $id);
+    }
+
     public function clusterGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CLUSTER_GROUPS, $parameters, $id);
@@ -66,6 +76,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function clusterTypes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CLUSTER_TYPES, $parameters);
+    }
+
+    public function clusterTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CLUSTER_TYPES, $parameters);
     }
 
     public function clusterTypesCreate(...$parameters): NetBoxResult|null
@@ -93,6 +108,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::CLUSTER_TYPES, $parameters, $id);
     }
 
+    public function clusterTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CLUSTER_TYPES, $parameters, $id);
+    }
+
     public function clusterTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CLUSTER_TYPES, $parameters, $id);
@@ -113,6 +133,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function clusters(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CLUSTERS, $parameters);
+    }
+
+    public function clustersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CLUSTERS, $parameters);
     }
 
     public function clustersCreate(...$parameters): NetBoxResult|null
@@ -140,6 +165,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::CLUSTERS, $parameters, $id);
     }
 
+    public function clustersByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CLUSTERS, $parameters, $id);
+    }
+
     public function clustersByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CLUSTERS, $parameters, $id);
@@ -160,6 +190,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function interfaces(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::INTERFACES, $parameters);
+    }
+
+    public function interfacesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INTERFACES, $parameters);
     }
 
     public function interfacesCreate(...$parameters): NetBoxResult|null
@@ -187,6 +222,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::INTERFACES, $parameters, $id);
     }
 
+    public function interfacesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::INTERFACES, $parameters, $id);
+    }
+
     public function interfacesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::INTERFACES, $parameters, $id);
@@ -207,6 +247,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function virtualDisks(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_DISKS, $parameters);
+    }
+
+    public function virtualDisksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_DISKS, $parameters);
     }
 
     public function virtualDisksCreate(...$parameters): NetBoxResult|null
@@ -234,6 +279,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::VIRTUAL_DISKS, $parameters, $id);
     }
 
+    public function virtualDisksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_DISKS, $parameters, $id);
+    }
+
     public function virtualDisksByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VIRTUAL_DISKS, $parameters, $id);
@@ -254,6 +304,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function virtualMachineTypes(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_MACHINE_TYPES, $parameters);
+    }
+
+    public function virtualMachineTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_MACHINE_TYPES, $parameters);
     }
 
     public function virtualMachineTypesCreate(...$parameters): NetBoxResult|null
@@ -281,6 +336,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
         return $this->doCall('get', self::VIRTUAL_MACHINE_TYPES, $parameters, $id);
     }
 
+    public function virtualMachineTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_MACHINE_TYPES, $parameters, $id);
+    }
+
     public function virtualMachineTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VIRTUAL_MACHINE_TYPES, $parameters, $id);
@@ -301,6 +361,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function virtualMachines(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_MACHINES, $parameters);
+    }
+
+    public function virtualMachinesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_MACHINES, $parameters);
     }
 
     public function virtualMachinesCreate(...$parameters): NetBoxResult|null
@@ -326,6 +391,11 @@ class NetBoxVirtualization extends NetBoxApiAbstract
     public function virtualMachinesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_MACHINES, $parameters, $id);
+    }
+
+    public function virtualMachinesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_MACHINES, $parameters, $id);
     }
 
     public function virtualMachinesByIdPut(int $id, ...$parameters): NetBoxResult|null

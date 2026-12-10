@@ -50,7 +50,7 @@ it('generates endpoint classes and the complete accessor trait from the schema',
         ->toContain('function authenticationCheck(');
 
     $dcim = GeneratorFiles::$files['NetBoxDcim.php'];
-    foreach (['devices(', 'devicesCreate(', 'devicesById(', 'devicesByIdPatch(', 'devicesByIdTrace('] as $signature) {
+    foreach (['devices(', 'devicesOptions(', 'devicesCreate(', 'devicesById(', 'devicesByIdOptions(', 'devicesByIdPatch(', 'devicesByIdTrace('] as $signature) {
         expect($dcim)->toContain('function ' . $signature);
     }
 

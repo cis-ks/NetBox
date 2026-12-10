@@ -21,7 +21,7 @@ class NetBoxPlugins
             $this->plugin = $this->getFormattedPath($function);
             $this->delimiter = array_shift($parameters) ?: '-';
             return $this;
-        } elseif (!preg_match('/^([a-z][a-zA-Z]+?)(ById)?(Create|Patch|Put|Delete)?$/', $function, $functionParts)) {
+        } elseif (!preg_match('/^([a-z][a-zA-Z]+?)(ById)?(Create|Patch|Put|Delete|Options)?$/', $function, $functionParts)) {
             throw new BadFunctionCallException('Invalid Function Name.');
         }
 
@@ -36,6 +36,7 @@ class NetBoxPlugins
                 'Put' => $this->byIdPut($method, ...$parameters),
                 'Patch' => $this->byIdPatch($method, ...$parameters),
                 'Delete' => $this->byIdDelete($method, ...$parameters),
+                'Options' => $this->byIdOptions($method, ...$parameters),
                 default => $this->byIdGet($method, ...$parameters),
             }
             : match ($action) {
@@ -43,6 +44,7 @@ class NetBoxPlugins
                 'Put' => $this->put($method, ...$parameters),
                 'Patch' => $this->patch($method, ...$parameters),
                 'Delete' => $this->delete($method, ...$parameters),
+                'Options' => $this->options($method, ...$parameters),
                 default => $this->get($method, ...$parameters),
             };
     }
@@ -84,6 +86,16 @@ class NetBoxPlugins
     protected function delete(string $method, array $parameters = []): NetBoxResult|null
     {
         return $this->api->delete($this->getEndpoint($method), $parameters);
+    }
+
+    protected function options(string $method, array $parameters = []): NetBoxResult|null
+    {
+        return $this->api->options($this->getEndpoint($method), $parameters);
+    }
+
+    protected function byIdOptions(string $method, int $id, array $parameters = []): NetBoxResult|null
+    {
+        return $this->api->options($this->getEndpoint($method), ['id' => $id, ...$parameters]);
     }
 
     protected function byIdGet(string $method, int $id, array $parameters = []): NetBoxResult|null

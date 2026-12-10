@@ -72,6 +72,75 @@ $netBoxApi->dcim()->interfacesById(12);
 $netBoxApi->dcim()->consolePortsByIdDelete(234);
 ```
 
+Filters with multiple values are passed as an array. They are sent as repeated query parameters (`role=a&role=b`), as NetBox expects:
+
+```php
+$devices = $netBoxApi->dcim()->devices(['role' => ['access-switch', 'core-switch']]);
+```
+
+## Options (Endpoint Metadata)
+
+Add `Options` to the function name to send an OPTIONS request. NetBox then returns the metadata of the endpoint instead of objects: name, description, supported content types and, under `actions`, the writable fields with their types and choices:
+
+```php
+use Cis\NetBox\NetBoxApi;
+$netBoxApi = new NetBoxApi();
+
+// Metadata of the list endpoint (e.g. fields available for POST)
+$options = $netBoxApi->dcim()->devicesOptions()->first();
+echo $options->name . PHP_EOL;
+
+foreach ($options->actions->POST ?? [] as $field => $definition) {
+    echo $field . ': ' . $definition->type . PHP_EOL;
+}
+
+// Metadata of a single object (e.g. fields available for PUT)
+$options = $netBoxApi->dcim()->devicesByIdOptions(12)->first();
+
+// Plugins and generic endpoints work the same way
+$netBoxApi->plugins('example')->virtualCircuitOptions();
+$netBoxApi->options('dcim/devices');
+```
+
+`Options` is available for every endpoint that supports GET.
+
+## Pagination
+
+By default, NetBox returns results page by page. The page size can be changed with `setLimit()` (default: 50):
+
+```php
+$netBoxApi->setLimit(250);   // page size (1 - 10000)
+$netBoxApi->resetLimit();    // back to 50
+```
+
+### Automatic Pagination
+
+With automatic pagination enabled, the client follows the `next` links returned by NetBox and collects all pages into a single `NetBoxResult`. You get all matching objects without handling offsets yourself:
+
+```php
+use Cis\NetBox\NetBoxApi;
+
+$netBoxApi = new NetBoxApi();
+$netBoxApi->setAutoPagination();   // enable (pass false to disable)
+$netBoxApi->setLimit(1000);        // optional: larger pages mean fewer requests
+
+$devices = $netBoxApi->dcim()->devices(['site' => 'dc-1']);
+
+count($devices);                   // total number of matching devices
+foreach ($devices as $device) {    // iterates over all pages
+    echo $device->name . PHP_EOL;
+}
+
+$netBoxApi->hasAutoPagination();   // true
+```
+
+Notes:
+
+- Automatic pagination is **disabled** by default. Enable it explicitly.
+- It applies to all GET requests of the client instance, including plugin endpoints.
+- The `next` links are resolved against the configured base URL. This also works behind a reverse proxy when NetBox reports a different scheme or host.
+- If a following page fails, the request returns `null`, and `getLastError()` holds the error message.
+
 ## GraphQL
 
 To perform a GraphQL query you simply passing an Instance of the ``Cis\GqlBuilder\Query``-Class or a simple string with the query.

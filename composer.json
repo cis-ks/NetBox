@@ -16,7 +16,7 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Cis\\NetBox\\Tests": "tests/"
+      "Cis\\NetBox\\Tests\\": "tests/"
     }
   },
   "require": {

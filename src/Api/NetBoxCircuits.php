@@ -25,6 +25,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::CIRCUIT_GROUP_ASSIGNMENTS, $parameters);
     }
 
+    public function circuitGroupAssignmentsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_GROUP_ASSIGNMENTS, $parameters);
+    }
+
     public function circuitGroupAssignmentsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CIRCUIT_GROUP_ASSIGNMENTS, $parameters);
@@ -50,6 +55,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::CIRCUIT_GROUP_ASSIGNMENTS, $parameters, $id);
     }
 
+    public function circuitGroupAssignmentsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_GROUP_ASSIGNMENTS, $parameters, $id);
+    }
+
     public function circuitGroupAssignmentsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CIRCUIT_GROUP_ASSIGNMENTS, $parameters, $id);
@@ -70,6 +80,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function circuitGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CIRCUIT_GROUPS, $parameters);
+    }
+
+    public function circuitGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_GROUPS, $parameters);
     }
 
     public function circuitGroupsCreate(...$parameters): NetBoxResult|null
@@ -97,6 +112,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::CIRCUIT_GROUPS, $parameters, $id);
     }
 
+    public function circuitGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_GROUPS, $parameters, $id);
+    }
+
     public function circuitGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CIRCUIT_GROUPS, $parameters, $id);
@@ -117,6 +137,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function circuitTerminations(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CIRCUIT_TERMINATIONS, $parameters);
+    }
+
+    public function circuitTerminationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_TERMINATIONS, $parameters);
     }
 
     public function circuitTerminationsCreate(...$parameters): NetBoxResult|null
@@ -142,6 +167,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function circuitTerminationsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CIRCUIT_TERMINATIONS, $parameters, $id);
+    }
+
+    public function circuitTerminationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_TERMINATIONS, $parameters, $id);
     }
 
     public function circuitTerminationsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -171,6 +201,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::CIRCUIT_TYPES, $parameters);
     }
 
+    public function circuitTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_TYPES, $parameters);
+    }
+
     public function circuitTypesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CIRCUIT_TYPES, $parameters);
@@ -196,6 +231,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::CIRCUIT_TYPES, $parameters, $id);
     }
 
+    public function circuitTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUIT_TYPES, $parameters, $id);
+    }
+
     public function circuitTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CIRCUIT_TYPES, $parameters, $id);
@@ -216,6 +256,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function circuits(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CIRCUITS, $parameters);
+    }
+
+    public function circuitsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUITS, $parameters);
     }
 
     public function circuitsCreate(...$parameters): NetBoxResult|null
@@ -243,6 +288,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::CIRCUITS, $parameters, $id);
     }
 
+    public function circuitsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CIRCUITS, $parameters, $id);
+    }
+
     public function circuitsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CIRCUITS, $parameters, $id);
@@ -263,6 +313,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function providerAccounts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::PROVIDER_ACCOUNTS, $parameters);
+    }
+
+    public function providerAccountsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PROVIDER_ACCOUNTS, $parameters);
     }
 
     public function providerAccountsCreate(...$parameters): NetBoxResult|null
@@ -290,6 +345,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::PROVIDER_ACCOUNTS, $parameters, $id);
     }
 
+    public function providerAccountsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PROVIDER_ACCOUNTS, $parameters, $id);
+    }
+
     public function providerAccountsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::PROVIDER_ACCOUNTS, $parameters, $id);
@@ -310,6 +370,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function providerNetworks(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::PROVIDER_NETWORKS, $parameters);
+    }
+
+    public function providerNetworksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PROVIDER_NETWORKS, $parameters);
     }
 
     public function providerNetworksCreate(...$parameters): NetBoxResult|null
@@ -337,6 +402,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::PROVIDER_NETWORKS, $parameters, $id);
     }
 
+    public function providerNetworksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PROVIDER_NETWORKS, $parameters, $id);
+    }
+
     public function providerNetworksByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::PROVIDER_NETWORKS, $parameters, $id);
@@ -357,6 +427,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function providers(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::PROVIDERS, $parameters);
+    }
+
+    public function providersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PROVIDERS, $parameters);
     }
 
     public function providersCreate(...$parameters): NetBoxResult|null
@@ -384,6 +459,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::PROVIDERS, $parameters, $id);
     }
 
+    public function providersByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PROVIDERS, $parameters, $id);
+    }
+
     public function providersByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::PROVIDERS, $parameters, $id);
@@ -404,6 +484,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function virtualCircuitTerminations(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_CIRCUIT_TERMINATIONS, $parameters);
+    }
+
+    public function virtualCircuitTerminationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CIRCUIT_TERMINATIONS, $parameters);
     }
 
     public function virtualCircuitTerminationsCreate(...$parameters): NetBoxResult|null
@@ -429,6 +514,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function virtualCircuitTerminationsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_CIRCUIT_TERMINATIONS, $parameters, $id);
+    }
+
+    public function virtualCircuitTerminationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CIRCUIT_TERMINATIONS, $parameters, $id);
     }
 
     public function virtualCircuitTerminationsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -458,6 +548,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::VIRTUAL_CIRCUIT_TYPES, $parameters);
     }
 
+    public function virtualCircuitTypesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CIRCUIT_TYPES, $parameters);
+    }
+
     public function virtualCircuitTypesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::VIRTUAL_CIRCUIT_TYPES, $parameters);
@@ -483,6 +578,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
         return $this->doCall('get', self::VIRTUAL_CIRCUIT_TYPES, $parameters, $id);
     }
 
+    public function virtualCircuitTypesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CIRCUIT_TYPES, $parameters, $id);
+    }
+
     public function virtualCircuitTypesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VIRTUAL_CIRCUIT_TYPES, $parameters, $id);
@@ -503,6 +603,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function virtualCircuits(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_CIRCUITS, $parameters);
+    }
+
+    public function virtualCircuitsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CIRCUITS, $parameters);
     }
 
     public function virtualCircuitsCreate(...$parameters): NetBoxResult|null
@@ -528,6 +633,11 @@ class NetBoxCircuits extends NetBoxApiAbstract
     public function virtualCircuitsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VIRTUAL_CIRCUITS, $parameters, $id);
+    }
+
+    public function virtualCircuitsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VIRTUAL_CIRCUITS, $parameters, $id);
     }
 
     public function virtualCircuitsByIdPut(int $id, ...$parameters): NetBoxResult|null

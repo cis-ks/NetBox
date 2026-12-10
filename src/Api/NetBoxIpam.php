@@ -32,6 +32,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::AGGREGATES, $parameters);
     }
 
+    public function aggregatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::AGGREGATES, $parameters);
+    }
+
     public function aggregatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::AGGREGATES, $parameters);
@@ -57,6 +62,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::AGGREGATES, $parameters, $id);
     }
 
+    public function aggregatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::AGGREGATES, $parameters, $id);
+    }
+
     public function aggregatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::AGGREGATES, $parameters, $id);
@@ -77,6 +87,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function asnRanges(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::ASN_RANGES, $parameters);
+    }
+
+    public function asnRangesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ASN_RANGES, $parameters);
     }
 
     public function asnRangesCreate(...$parameters): NetBoxResult|null
@@ -102,6 +117,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function asnRangesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::ASN_RANGES, $parameters, $id);
+    }
+
+    public function asnRangesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ASN_RANGES, $parameters, $id);
     }
 
     public function asnRangesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -131,6 +151,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::ASNS, $parameters);
     }
 
+    public function asnsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ASNS, $parameters);
+    }
+
     public function asnsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::ASNS, $parameters);
@@ -156,6 +181,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::ASNS, $parameters, $id);
     }
 
+    public function asnsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ASNS, $parameters, $id);
+    }
+
     public function asnsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::ASNS, $parameters, $id);
@@ -176,6 +206,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function fhrpGroupAssignments(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::FHRP_GROUP_ASSIGNMENTS, $parameters);
+    }
+
+    public function fhrpGroupAssignmentsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FHRP_GROUP_ASSIGNMENTS, $parameters);
     }
 
     public function fhrpGroupAssignmentsCreate(...$parameters): NetBoxResult|null
@@ -203,6 +238,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::FHRP_GROUP_ASSIGNMENTS, $parameters, $id);
     }
 
+    public function fhrpGroupAssignmentsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FHRP_GROUP_ASSIGNMENTS, $parameters, $id);
+    }
+
     public function fhrpGroupAssignmentsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::FHRP_GROUP_ASSIGNMENTS, $parameters, $id);
@@ -223,6 +263,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function fhrpGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::FHRP_GROUPS, $parameters);
+    }
+
+    public function fhrpGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FHRP_GROUPS, $parameters);
     }
 
     public function fhrpGroupsCreate(...$parameters): NetBoxResult|null
@@ -250,6 +295,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::FHRP_GROUPS, $parameters, $id);
     }
 
+    public function fhrpGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::FHRP_GROUPS, $parameters, $id);
+    }
+
     public function fhrpGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::FHRP_GROUPS, $parameters, $id);
@@ -270,6 +320,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function ipAddresses(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IP_ADDRESSES, $parameters);
+    }
+
+    public function ipAddressesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IP_ADDRESSES, $parameters);
     }
 
     public function ipAddressesCreate(...$parameters): NetBoxResult|null
@@ -297,6 +352,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::IP_ADDRESSES, $parameters, $id);
     }
 
+    public function ipAddressesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IP_ADDRESSES, $parameters, $id);
+    }
+
     public function ipAddressesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IP_ADDRESSES, $parameters, $id);
@@ -317,6 +377,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function ipRanges(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IP_RANGES, $parameters);
+    }
+
+    public function ipRangesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IP_RANGES, $parameters);
     }
 
     public function ipRangesCreate(...$parameters): NetBoxResult|null
@@ -342,6 +407,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function ipRangesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IP_RANGES, $parameters, $id);
+    }
+
+    public function ipRangesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IP_RANGES, $parameters, $id);
     }
 
     public function ipRangesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -371,6 +441,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::PREFIXES, $parameters);
     }
 
+    public function prefixesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PREFIXES, $parameters);
+    }
+
     public function prefixesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::PREFIXES, $parameters);
@@ -394,6 +469,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function prefixesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::PREFIXES, $parameters, $id);
+    }
+
+    public function prefixesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PREFIXES, $parameters, $id);
     }
 
     public function prefixesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -428,6 +508,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::RIRS, $parameters);
     }
 
+    public function rirsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RIRS, $parameters);
+    }
+
     public function rirsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::RIRS, $parameters);
@@ -453,6 +538,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::RIRS, $parameters, $id);
     }
 
+    public function rirsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::RIRS, $parameters, $id);
+    }
+
     public function rirsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::RIRS, $parameters, $id);
@@ -473,6 +563,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function roles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::ROLES, $parameters);
+    }
+
+    public function rolesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ROLES, $parameters);
     }
 
     public function rolesCreate(...$parameters): NetBoxResult|null
@@ -500,6 +595,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::ROLES, $parameters, $id);
     }
 
+    public function rolesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ROLES, $parameters, $id);
+    }
+
     public function rolesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::ROLES, $parameters, $id);
@@ -520,6 +620,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function routeTargets(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::ROUTE_TARGETS, $parameters);
+    }
+
+    public function routeTargetsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ROUTE_TARGETS, $parameters);
     }
 
     public function routeTargetsCreate(...$parameters): NetBoxResult|null
@@ -547,6 +652,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::ROUTE_TARGETS, $parameters, $id);
     }
 
+    public function routeTargetsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::ROUTE_TARGETS, $parameters, $id);
+    }
+
     public function routeTargetsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::ROUTE_TARGETS, $parameters, $id);
@@ -567,6 +677,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function serviceTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SERVICE_TEMPLATES, $parameters);
+    }
+
+    public function serviceTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SERVICE_TEMPLATES, $parameters);
     }
 
     public function serviceTemplatesCreate(...$parameters): NetBoxResult|null
@@ -594,6 +709,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::SERVICE_TEMPLATES, $parameters, $id);
     }
 
+    public function serviceTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SERVICE_TEMPLATES, $parameters, $id);
+    }
+
     public function serviceTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::SERVICE_TEMPLATES, $parameters, $id);
@@ -614,6 +734,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function services(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SERVICES, $parameters);
+    }
+
+    public function servicesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SERVICES, $parameters);
     }
 
     public function servicesCreate(...$parameters): NetBoxResult|null
@@ -641,6 +766,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::SERVICES, $parameters, $id);
     }
 
+    public function servicesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SERVICES, $parameters, $id);
+    }
+
     public function servicesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::SERVICES, $parameters, $id);
@@ -661,6 +791,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function vlanGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VLAN_GROUPS, $parameters);
+    }
+
+    public function vlanGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLAN_GROUPS, $parameters);
     }
 
     public function vlanGroupsCreate(...$parameters): NetBoxResult|null
@@ -686,6 +821,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function vlanGroupsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VLAN_GROUPS, $parameters, $id);
+    }
+
+    public function vlanGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLAN_GROUPS, $parameters, $id);
     }
 
     public function vlanGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -715,6 +855,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::VLAN_TRANSLATION_POLICIES, $parameters);
     }
 
+    public function vlanTranslationPoliciesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLAN_TRANSLATION_POLICIES, $parameters);
+    }
+
     public function vlanTranslationPoliciesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::VLAN_TRANSLATION_POLICIES, $parameters);
@@ -740,6 +885,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::VLAN_TRANSLATION_POLICIES, $parameters, $id);
     }
 
+    public function vlanTranslationPoliciesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLAN_TRANSLATION_POLICIES, $parameters, $id);
+    }
+
     public function vlanTranslationPoliciesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VLAN_TRANSLATION_POLICIES, $parameters, $id);
@@ -760,6 +910,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function vlanTranslationRules(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VLAN_TRANSLATION_RULES, $parameters);
+    }
+
+    public function vlanTranslationRulesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLAN_TRANSLATION_RULES, $parameters);
     }
 
     public function vlanTranslationRulesCreate(...$parameters): NetBoxResult|null
@@ -787,6 +942,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::VLAN_TRANSLATION_RULES, $parameters, $id);
     }
 
+    public function vlanTranslationRulesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLAN_TRANSLATION_RULES, $parameters, $id);
+    }
+
     public function vlanTranslationRulesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VLAN_TRANSLATION_RULES, $parameters, $id);
@@ -807,6 +967,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function vlans(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VLANS, $parameters);
+    }
+
+    public function vlansOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLANS, $parameters);
     }
 
     public function vlansCreate(...$parameters): NetBoxResult|null
@@ -834,6 +999,11 @@ class NetBoxIpam extends NetBoxApiAbstract
         return $this->doCall('get', self::VLANS, $parameters, $id);
     }
 
+    public function vlansByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VLANS, $parameters, $id);
+    }
+
     public function vlansByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::VLANS, $parameters, $id);
@@ -854,6 +1024,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function vrfs(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VRFS, $parameters);
+    }
+
+    public function vrfsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VRFS, $parameters);
     }
 
     public function vrfsCreate(...$parameters): NetBoxResult|null
@@ -879,6 +1054,11 @@ class NetBoxIpam extends NetBoxApiAbstract
     public function vrfsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::VRFS, $parameters, $id);
+    }
+
+    public function vrfsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::VRFS, $parameters, $id);
     }
 
     public function vrfsByIdPut(int $id, ...$parameters): NetBoxResult|null

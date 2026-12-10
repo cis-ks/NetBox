@@ -24,6 +24,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::IKE_POLICIES, $parameters);
     }
 
+    public function ikePoliciesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IKE_POLICIES, $parameters);
+    }
+
     public function ikePoliciesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::IKE_POLICIES, $parameters);
@@ -49,6 +54,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::IKE_POLICIES, $parameters, $id);
     }
 
+    public function ikePoliciesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IKE_POLICIES, $parameters, $id);
+    }
+
     public function ikePoliciesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IKE_POLICIES, $parameters, $id);
@@ -69,6 +79,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function ikeProposals(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IKE_PROPOSALS, $parameters);
+    }
+
+    public function ikeProposalsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IKE_PROPOSALS, $parameters);
     }
 
     public function ikeProposalsCreate(...$parameters): NetBoxResult|null
@@ -96,6 +111,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::IKE_PROPOSALS, $parameters, $id);
     }
 
+    public function ikeProposalsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IKE_PROPOSALS, $parameters, $id);
+    }
+
     public function ikeProposalsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IKE_PROPOSALS, $parameters, $id);
@@ -116,6 +136,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function ipsecPolicies(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IPSEC_POLICIES, $parameters);
+    }
+
+    public function ipsecPoliciesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IPSEC_POLICIES, $parameters);
     }
 
     public function ipsecPoliciesCreate(...$parameters): NetBoxResult|null
@@ -143,6 +168,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::IPSEC_POLICIES, $parameters, $id);
     }
 
+    public function ipsecPoliciesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IPSEC_POLICIES, $parameters, $id);
+    }
+
     public function ipsecPoliciesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IPSEC_POLICIES, $parameters, $id);
@@ -163,6 +193,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function ipsecProfiles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IPSEC_PROFILES, $parameters);
+    }
+
+    public function ipsecProfilesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IPSEC_PROFILES, $parameters);
     }
 
     public function ipsecProfilesCreate(...$parameters): NetBoxResult|null
@@ -190,6 +225,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::IPSEC_PROFILES, $parameters, $id);
     }
 
+    public function ipsecProfilesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IPSEC_PROFILES, $parameters, $id);
+    }
+
     public function ipsecProfilesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IPSEC_PROFILES, $parameters, $id);
@@ -210,6 +250,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function ipsecProposals(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::IPSEC_PROPOSALS, $parameters);
+    }
+
+    public function ipsecProposalsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IPSEC_PROPOSALS, $parameters);
     }
 
     public function ipsecProposalsCreate(...$parameters): NetBoxResult|null
@@ -237,6 +282,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::IPSEC_PROPOSALS, $parameters, $id);
     }
 
+    public function ipsecProposalsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IPSEC_PROPOSALS, $parameters, $id);
+    }
+
     public function ipsecProposalsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IPSEC_PROPOSALS, $parameters, $id);
@@ -257,6 +307,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function l2vpnTerminations(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::L2VPN_TERMINATIONS, $parameters);
+    }
+
+    public function l2vpnTerminationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::L2VPN_TERMINATIONS, $parameters);
     }
 
     public function l2vpnTerminationsCreate(...$parameters): NetBoxResult|null
@@ -284,6 +339,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::L2VPN_TERMINATIONS, $parameters, $id);
     }
 
+    public function l2vpnTerminationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::L2VPN_TERMINATIONS, $parameters, $id);
+    }
+
     public function l2vpnTerminationsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::L2VPN_TERMINATIONS, $parameters, $id);
@@ -304,6 +364,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function l2vpns(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::L2VPNS, $parameters);
+    }
+
+    public function l2vpnsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::L2VPNS, $parameters);
     }
 
     public function l2vpnsCreate(...$parameters): NetBoxResult|null
@@ -331,6 +396,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::L2VPNS, $parameters, $id);
     }
 
+    public function l2vpnsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::L2VPNS, $parameters, $id);
+    }
+
     public function l2vpnsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::L2VPNS, $parameters, $id);
@@ -351,6 +421,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function tunnelGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TUNNEL_GROUPS, $parameters);
+    }
+
+    public function tunnelGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TUNNEL_GROUPS, $parameters);
     }
 
     public function tunnelGroupsCreate(...$parameters): NetBoxResult|null
@@ -378,6 +453,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::TUNNEL_GROUPS, $parameters, $id);
     }
 
+    public function tunnelGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TUNNEL_GROUPS, $parameters, $id);
+    }
+
     public function tunnelGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::TUNNEL_GROUPS, $parameters, $id);
@@ -398,6 +478,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function tunnelTerminations(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TUNNEL_TERMINATIONS, $parameters);
+    }
+
+    public function tunnelTerminationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TUNNEL_TERMINATIONS, $parameters);
     }
 
     public function tunnelTerminationsCreate(...$parameters): NetBoxResult|null
@@ -425,6 +510,11 @@ class NetBoxVpn extends NetBoxApiAbstract
         return $this->doCall('get', self::TUNNEL_TERMINATIONS, $parameters, $id);
     }
 
+    public function tunnelTerminationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TUNNEL_TERMINATIONS, $parameters, $id);
+    }
+
     public function tunnelTerminationsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::TUNNEL_TERMINATIONS, $parameters, $id);
@@ -445,6 +535,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function tunnels(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TUNNELS, $parameters);
+    }
+
+    public function tunnelsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TUNNELS, $parameters);
     }
 
     public function tunnelsCreate(...$parameters): NetBoxResult|null
@@ -470,6 +565,11 @@ class NetBoxVpn extends NetBoxApiAbstract
     public function tunnelsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TUNNELS, $parameters, $id);
+    }
+
+    public function tunnelsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TUNNELS, $parameters, $id);
     }
 
     public function tunnelsByIdPut(int $id, ...$parameters): NetBoxResult|null

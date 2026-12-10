@@ -20,12 +20,22 @@ class NetBoxUsers extends NetBoxApiAbstract
     {
         return $this->doCall('get', self::CONFIG, $parameters);
     }
+
+    public function configOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG, $parameters);
+    }
     #endregion config
 
     #region groups
     public function groups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::GROUPS, $parameters);
+    }
+
+    public function groupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::GROUPS, $parameters);
     }
 
     public function groupsCreate(...$parameters): NetBoxResult|null
@@ -53,6 +63,11 @@ class NetBoxUsers extends NetBoxApiAbstract
         return $this->doCall('get', self::GROUPS, $parameters, $id);
     }
 
+    public function groupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::GROUPS, $parameters, $id);
+    }
+
     public function groupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::GROUPS, $parameters, $id);
@@ -73,6 +88,11 @@ class NetBoxUsers extends NetBoxApiAbstract
     public function ownerGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::OWNER_GROUPS, $parameters);
+    }
+
+    public function ownerGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OWNER_GROUPS, $parameters);
     }
 
     public function ownerGroupsCreate(...$parameters): NetBoxResult|null
@@ -100,6 +120,11 @@ class NetBoxUsers extends NetBoxApiAbstract
         return $this->doCall('get', self::OWNER_GROUPS, $parameters, $id);
     }
 
+    public function ownerGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OWNER_GROUPS, $parameters, $id);
+    }
+
     public function ownerGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::OWNER_GROUPS, $parameters, $id);
@@ -120,6 +145,11 @@ class NetBoxUsers extends NetBoxApiAbstract
     public function owners(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::OWNERS, $parameters);
+    }
+
+    public function ownersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OWNERS, $parameters);
     }
 
     public function ownersCreate(...$parameters): NetBoxResult|null
@@ -147,6 +177,11 @@ class NetBoxUsers extends NetBoxApiAbstract
         return $this->doCall('get', self::OWNERS, $parameters, $id);
     }
 
+    public function ownersByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::OWNERS, $parameters, $id);
+    }
+
     public function ownersByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::OWNERS, $parameters, $id);
@@ -167,6 +202,11 @@ class NetBoxUsers extends NetBoxApiAbstract
     public function permissions(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::PERMISSIONS, $parameters);
+    }
+
+    public function permissionsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PERMISSIONS, $parameters);
     }
 
     public function permissionsCreate(...$parameters): NetBoxResult|null
@@ -194,6 +234,11 @@ class NetBoxUsers extends NetBoxApiAbstract
         return $this->doCall('get', self::PERMISSIONS, $parameters, $id);
     }
 
+    public function permissionsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::PERMISSIONS, $parameters, $id);
+    }
+
     public function permissionsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::PERMISSIONS, $parameters, $id);
@@ -214,6 +259,11 @@ class NetBoxUsers extends NetBoxApiAbstract
     public function tokens(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TOKENS, $parameters);
+    }
+
+    public function tokensOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TOKENS, $parameters);
     }
 
     public function tokensCreate(...$parameters): NetBoxResult|null
@@ -241,6 +291,11 @@ class NetBoxUsers extends NetBoxApiAbstract
         return $this->doCall('get', self::TOKENS, $parameters, $id);
     }
 
+    public function tokensByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TOKENS, $parameters, $id);
+    }
+
     public function tokensByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::TOKENS, $parameters, $id);
@@ -261,6 +316,11 @@ class NetBoxUsers extends NetBoxApiAbstract
     public function users(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::USERS, $parameters);
+    }
+
+    public function usersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::USERS, $parameters);
     }
 
     public function usersCreate(...$parameters): NetBoxResult|null
@@ -286,6 +346,11 @@ class NetBoxUsers extends NetBoxApiAbstract
     public function usersById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::USERS, $parameters, $id);
+    }
+
+    public function usersByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::USERS, $parameters, $id);
     }
 
     public function usersByIdPut(int $id, ...$parameters): NetBoxResult|null

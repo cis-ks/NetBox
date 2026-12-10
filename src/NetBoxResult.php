@@ -53,6 +53,31 @@ class NetBoxResult implements ArrayAccess, Iterator, Countable
         };
     }
 
+    /**
+     * URL der nächsten Seite einer paginierten Antwort, sonst null.
+     */
+    public function getNextUrl(): string|null
+    {
+        $next = is_object($this->data) ? ($this->data->next ?? null) : null;
+        return is_string($next) && $next !== '' ? $next : null;
+    }
+
+    /**
+     * Hängt die Ergebnisse einer Folgeseite an (für die automatische Paginierung).
+     *
+     * @internal
+     */
+    public function appendPage(NetBoxResult $page): void
+    {
+        if (!$this->hasResultList()) {
+            return;
+        }
+
+        $this->data->results = [...$this->data->results, ...$page->getResults()];
+        $this->data->next = $page->getNextUrl();
+        $this->body = json_encode($this->data);
+    }
+
     public function first(): mixed
     {
         return array_values($this->getResults())[0] ?? null;

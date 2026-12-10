@@ -35,6 +35,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::BOOKMARKS, $parameters);
     }
 
+    public function bookmarksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::BOOKMARKS, $parameters);
+    }
+
     public function bookmarksCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::BOOKMARKS, $parameters);
@@ -60,6 +65,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::BOOKMARKS, $parameters, $id);
     }
 
+    public function bookmarksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::BOOKMARKS, $parameters, $id);
+    }
+
     public function bookmarksByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::BOOKMARKS, $parameters, $id);
@@ -80,6 +90,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function configContextProfiles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONFIG_CONTEXT_PROFILES, $parameters);
+    }
+
+    public function configContextProfilesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG_CONTEXT_PROFILES, $parameters);
     }
 
     public function configContextProfilesCreate(...$parameters): NetBoxResult|null
@@ -105,6 +120,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function configContextProfilesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONFIG_CONTEXT_PROFILES, $parameters, $id);
+    }
+
+    public function configContextProfilesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG_CONTEXT_PROFILES, $parameters, $id);
     }
 
     public function configContextProfilesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -134,6 +154,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::CONFIG_CONTEXTS, $parameters);
     }
 
+    public function configContextsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG_CONTEXTS, $parameters);
+    }
+
     public function configContextsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CONFIG_CONTEXTS, $parameters);
@@ -157,6 +182,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function configContextsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONFIG_CONTEXTS, $parameters, $id);
+    }
+
+    public function configContextsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG_CONTEXTS, $parameters, $id);
     }
 
     public function configContextsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -186,6 +216,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::CONFIG_TEMPLATES, $parameters);
     }
 
+    public function configTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG_TEMPLATES, $parameters);
+    }
+
     public function configTemplatesCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CONFIG_TEMPLATES, $parameters);
@@ -209,6 +244,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function configTemplatesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONFIG_TEMPLATES, $parameters, $id);
+    }
+
+    public function configTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONFIG_TEMPLATES, $parameters, $id);
     }
 
     public function configTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -243,6 +283,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::CUSTOM_FIELD_CHOICE_SETS, $parameters);
     }
 
+    public function customFieldChoiceSetsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CUSTOM_FIELD_CHOICE_SETS, $parameters);
+    }
+
     public function customFieldChoiceSetsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CUSTOM_FIELD_CHOICE_SETS, $parameters);
@@ -266,6 +311,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function customFieldChoiceSetsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CUSTOM_FIELD_CHOICE_SETS, $parameters, $id);
+    }
+
+    public function customFieldChoiceSetsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CUSTOM_FIELD_CHOICE_SETS, $parameters, $id);
     }
 
     public function customFieldChoiceSetsByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -295,6 +345,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::CUSTOM_FIELDS, $parameters);
     }
 
+    public function customFieldsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CUSTOM_FIELDS, $parameters);
+    }
+
     public function customFieldsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CUSTOM_FIELDS, $parameters);
@@ -320,6 +375,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::CUSTOM_FIELDS, $parameters, $id);
     }
 
+    public function customFieldsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CUSTOM_FIELDS, $parameters, $id);
+    }
+
     public function customFieldsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CUSTOM_FIELDS, $parameters, $id);
@@ -340,6 +400,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function customLinks(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CUSTOM_LINKS, $parameters);
+    }
+
+    public function customLinksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CUSTOM_LINKS, $parameters);
     }
 
     public function customLinksCreate(...$parameters): NetBoxResult|null
@@ -367,6 +432,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::CUSTOM_LINKS, $parameters, $id);
     }
 
+    public function customLinksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CUSTOM_LINKS, $parameters, $id);
+    }
+
     public function customLinksByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CUSTOM_LINKS, $parameters, $id);
@@ -389,6 +459,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::DASHBOARD, $parameters);
     }
 
+    public function dashboardOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::DASHBOARD, $parameters);
+    }
+
     public function dashboardPut(...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::DASHBOARD, $parameters);
@@ -409,6 +484,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function eventRules(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::EVENT_RULES, $parameters);
+    }
+
+    public function eventRulesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::EVENT_RULES, $parameters);
     }
 
     public function eventRulesCreate(...$parameters): NetBoxResult|null
@@ -436,6 +516,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::EVENT_RULES, $parameters, $id);
     }
 
+    public function eventRulesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::EVENT_RULES, $parameters, $id);
+    }
+
     public function eventRulesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::EVENT_RULES, $parameters, $id);
@@ -456,6 +541,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function exportTemplates(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::EXPORT_TEMPLATES, $parameters);
+    }
+
+    public function exportTemplatesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::EXPORT_TEMPLATES, $parameters);
     }
 
     public function exportTemplatesCreate(...$parameters): NetBoxResult|null
@@ -481,6 +571,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function exportTemplatesById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::EXPORT_TEMPLATES, $parameters, $id);
+    }
+
+    public function exportTemplatesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::EXPORT_TEMPLATES, $parameters, $id);
     }
 
     public function exportTemplatesByIdPut(int $id, ...$parameters): NetBoxResult|null
@@ -510,6 +605,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::IMAGE_ATTACHMENTS, $parameters);
     }
 
+    public function imageAttachmentsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IMAGE_ATTACHMENTS, $parameters);
+    }
+
     public function imageAttachmentsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::IMAGE_ATTACHMENTS, $parameters);
@@ -535,6 +635,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::IMAGE_ATTACHMENTS, $parameters, $id);
     }
 
+    public function imageAttachmentsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::IMAGE_ATTACHMENTS, $parameters, $id);
+    }
+
     public function imageAttachmentsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::IMAGE_ATTACHMENTS, $parameters, $id);
@@ -555,6 +660,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function journalEntries(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::JOURNAL_ENTRIES, $parameters);
+    }
+
+    public function journalEntriesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::JOURNAL_ENTRIES, $parameters);
     }
 
     public function journalEntriesCreate(...$parameters): NetBoxResult|null
@@ -582,6 +692,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::JOURNAL_ENTRIES, $parameters, $id);
     }
 
+    public function journalEntriesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::JOURNAL_ENTRIES, $parameters, $id);
+    }
+
     public function journalEntriesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::JOURNAL_ENTRIES, $parameters, $id);
@@ -602,6 +717,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function notificationGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::NOTIFICATION_GROUPS, $parameters);
+    }
+
+    public function notificationGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::NOTIFICATION_GROUPS, $parameters);
     }
 
     public function notificationGroupsCreate(...$parameters): NetBoxResult|null
@@ -629,6 +749,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::NOTIFICATION_GROUPS, $parameters, $id);
     }
 
+    public function notificationGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::NOTIFICATION_GROUPS, $parameters, $id);
+    }
+
     public function notificationGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::NOTIFICATION_GROUPS, $parameters, $id);
@@ -649,6 +774,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function notifications(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::NOTIFICATIONS, $parameters);
+    }
+
+    public function notificationsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::NOTIFICATIONS, $parameters);
     }
 
     public function notificationsCreate(...$parameters): NetBoxResult|null
@@ -676,6 +806,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::NOTIFICATIONS, $parameters, $id);
     }
 
+    public function notificationsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::NOTIFICATIONS, $parameters, $id);
+    }
+
     public function notificationsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::NOTIFICATIONS, $parameters, $id);
@@ -696,6 +831,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function savedFilters(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SAVED_FILTERS, $parameters);
+    }
+
+    public function savedFiltersOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SAVED_FILTERS, $parameters);
     }
 
     public function savedFiltersCreate(...$parameters): NetBoxResult|null
@@ -723,6 +863,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::SAVED_FILTERS, $parameters, $id);
     }
 
+    public function savedFiltersByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SAVED_FILTERS, $parameters, $id);
+    }
+
     public function savedFiltersByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::SAVED_FILTERS, $parameters, $id);
@@ -745,9 +890,19 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::SCRIPTS, $parameters);
     }
 
+    public function scriptsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SCRIPTS, $parameters);
+    }
+
     public function scriptsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SCRIPTS, $parameters, $id);
+    }
+
+    public function scriptsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SCRIPTS, $parameters, $id);
     }
 
     public function scriptsByIdCreate(int $id, ...$parameters): NetBoxResult|null
@@ -760,6 +915,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function subscriptions(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::SUBSCRIPTIONS, $parameters);
+    }
+
+    public function subscriptionsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SUBSCRIPTIONS, $parameters);
     }
 
     public function subscriptionsCreate(...$parameters): NetBoxResult|null
@@ -787,6 +947,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::SUBSCRIPTIONS, $parameters, $id);
     }
 
+    public function subscriptionsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::SUBSCRIPTIONS, $parameters, $id);
+    }
+
     public function subscriptionsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::SUBSCRIPTIONS, $parameters, $id);
@@ -807,6 +972,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function tableConfigs(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TABLE_CONFIGS, $parameters);
+    }
+
+    public function tableConfigsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TABLE_CONFIGS, $parameters);
     }
 
     public function tableConfigsCreate(...$parameters): NetBoxResult|null
@@ -834,6 +1004,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::TABLE_CONFIGS, $parameters, $id);
     }
 
+    public function tableConfigsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TABLE_CONFIGS, $parameters, $id);
+    }
+
     public function tableConfigsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::TABLE_CONFIGS, $parameters, $id);
@@ -856,9 +1031,19 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::TAGGED_OBJECTS, $parameters);
     }
 
+    public function taggedObjectsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TAGGED_OBJECTS, $parameters);
+    }
+
     public function taggedObjectsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TAGGED_OBJECTS, $parameters, $id);
+    }
+
+    public function taggedObjectsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TAGGED_OBJECTS, $parameters, $id);
     }
     #endregion taggedObjects
 
@@ -866,6 +1051,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function tags(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TAGS, $parameters);
+    }
+
+    public function tagsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TAGS, $parameters);
     }
 
     public function tagsCreate(...$parameters): NetBoxResult|null
@@ -893,6 +1083,11 @@ class NetBoxExtras extends NetBoxApiAbstract
         return $this->doCall('get', self::TAGS, $parameters, $id);
     }
 
+    public function tagsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TAGS, $parameters, $id);
+    }
+
     public function tagsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::TAGS, $parameters, $id);
@@ -913,6 +1108,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function webhooks(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::WEBHOOKS, $parameters);
+    }
+
+    public function webhooksOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WEBHOOKS, $parameters);
     }
 
     public function webhooksCreate(...$parameters): NetBoxResult|null
@@ -938,6 +1138,11 @@ class NetBoxExtras extends NetBoxApiAbstract
     public function webhooksById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::WEBHOOKS, $parameters, $id);
+    }
+
+    public function webhooksByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::WEBHOOKS, $parameters, $id);
     }
 
     public function webhooksByIdPut(int $id, ...$parameters): NetBoxResult|null

@@ -20,6 +20,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
         return $this->doCall('get', self::CONTACT_ASSIGNMENTS, $parameters);
     }
 
+    public function contactAssignmentsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACT_ASSIGNMENTS, $parameters);
+    }
+
     public function contactAssignmentsCreate(...$parameters): NetBoxResult|null
     {
         return $this->doCall('post', self::CONTACT_ASSIGNMENTS, $parameters);
@@ -45,6 +50,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
         return $this->doCall('get', self::CONTACT_ASSIGNMENTS, $parameters, $id);
     }
 
+    public function contactAssignmentsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACT_ASSIGNMENTS, $parameters, $id);
+    }
+
     public function contactAssignmentsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CONTACT_ASSIGNMENTS, $parameters, $id);
@@ -65,6 +75,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
     public function contactGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONTACT_GROUPS, $parameters);
+    }
+
+    public function contactGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACT_GROUPS, $parameters);
     }
 
     public function contactGroupsCreate(...$parameters): NetBoxResult|null
@@ -92,6 +107,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
         return $this->doCall('get', self::CONTACT_GROUPS, $parameters, $id);
     }
 
+    public function contactGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACT_GROUPS, $parameters, $id);
+    }
+
     public function contactGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CONTACT_GROUPS, $parameters, $id);
@@ -112,6 +132,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
     public function contactRoles(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONTACT_ROLES, $parameters);
+    }
+
+    public function contactRolesOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACT_ROLES, $parameters);
     }
 
     public function contactRolesCreate(...$parameters): NetBoxResult|null
@@ -139,6 +164,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
         return $this->doCall('get', self::CONTACT_ROLES, $parameters, $id);
     }
 
+    public function contactRolesByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACT_ROLES, $parameters, $id);
+    }
+
     public function contactRolesByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CONTACT_ROLES, $parameters, $id);
@@ -159,6 +189,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
     public function contacts(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::CONTACTS, $parameters);
+    }
+
+    public function contactsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACTS, $parameters);
     }
 
     public function contactsCreate(...$parameters): NetBoxResult|null
@@ -186,6 +221,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
         return $this->doCall('get', self::CONTACTS, $parameters, $id);
     }
 
+    public function contactsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::CONTACTS, $parameters, $id);
+    }
+
     public function contactsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::CONTACTS, $parameters, $id);
@@ -206,6 +246,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
     public function tenantGroups(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TENANT_GROUPS, $parameters);
+    }
+
+    public function tenantGroupsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TENANT_GROUPS, $parameters);
     }
 
     public function tenantGroupsCreate(...$parameters): NetBoxResult|null
@@ -233,6 +278,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
         return $this->doCall('get', self::TENANT_GROUPS, $parameters, $id);
     }
 
+    public function tenantGroupsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TENANT_GROUPS, $parameters, $id);
+    }
+
     public function tenantGroupsByIdPut(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('put', self::TENANT_GROUPS, $parameters, $id);
@@ -253,6 +303,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
     public function tenants(...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TENANTS, $parameters);
+    }
+
+    public function tenantsOptions(...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TENANTS, $parameters);
     }
 
     public function tenantsCreate(...$parameters): NetBoxResult|null
@@ -278,6 +333,11 @@ class NetBoxTenancy extends NetBoxApiAbstract
     public function tenantsById(int $id, ...$parameters): NetBoxResult|null
     {
         return $this->doCall('get', self::TENANTS, $parameters, $id);
+    }
+
+    public function tenantsByIdOptions(int $id, ...$parameters): NetBoxResult|null
+    {
+        return $this->doCall('options', self::TENANTS, $parameters, $id);
     }
 
     public function tenantsByIdPut(int $id, ...$parameters): NetBoxResult|null

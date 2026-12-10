@@ -27,7 +27,7 @@ foreach (array_keys($paths) as $path) {
 
 $classes = array_unique($classes);
 
-$baseFunctions = ['get' => '', 'post' => 'Create', 'delete' => 'Delete', 'patch' => 'Patch', 'put' => 'Put'];
+$baseFunctions = ['get' => '', 'post' => 'Create', 'delete' => 'Delete', 'patch' => 'Patch', 'put' => 'Put', 'options' => 'Options'];
 
 $constTemplate = "\tprivate const string %s = '%s/%s';";
 $functionHeaderTemplate = "\t#region %s";
@@ -95,7 +95,16 @@ foreach ($classes as $class) {
                 ", \$id, '{$endpoint["parts"][3]}'",
             );
         } elseif (in_array(trim($endpoint['parts'][2]), ['', '{id}'])) {
+            // The schema does not list OPTIONS: offer it wherever GET is available.
+            $methods = [];
             foreach ($endpoint['methods'] as $method) {
+                $methods[] = $method;
+                if ($method === 'get') {
+                    $methods[] = 'options';
+                }
+            }
+
+            foreach ($methods as $method) {
                 $functions[] = sprintf(
                     $baseFunctionTemplate,
                     $functionName,
