@@ -170,11 +170,13 @@ class NetBoxApi implements HandlesTimeout
     {
         $data = ['query' => (string) $query];
         if (!empty($variables)) {
-            $data['variables'] = $variables;
+            // GraphQL verlangt für "variables" ein JSON-Objekt. Nur diese Ebene wird erzwungen;
+            // JSON_FORCE_OBJECT würde rekursiv auch Listen ([1,2]) in Objekte ({"0":1,"1":2}) umwandeln.
+            $data['variables'] = (object) $variables;
         }
 
         $request = (new Request('POST', 'graphql/'))->withBody(
-            Utils::streamFor(json_encode($data, JSON_FORCE_OBJECT))
+            Utils::streamFor(json_encode($data))
         );
 
         try {

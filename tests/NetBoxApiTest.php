@@ -94,3 +94,45 @@ it('Check all Classes exists', function () {
 it('Check Plugin', function () {
     $netBoxApi = new NetBoxApi(NETBOX_API_URL, NETBOX_TOKEN);
 });
+
+function netBoxApiWithMockedClient(array &$history, string $responseBody = '{"data": {}}'): NetBoxApi
+{
+    $handler = \GuzzleHttp\HandlerStack::create(new \GuzzleHttp\Handler\MockHandler([
+        new \GuzzleHttp\Psr7\Response(200, [], $responseBody),
+    ]));
+    $handler->push(\GuzzleHttp\Middleware::history($history));
+
+    $netBoxApi = new NetBoxApi(baseUrl: 'https://netbox.example/api', apiToken: 'abc');
+    (new \ReflectionProperty(NetBoxApi::class, 'client'))
+        ->setValue($netBoxApi, new \GuzzleHttp\Client(['base_uri' => 'https://netbox.example/', 'handler' => $handler]));
+
+    return $netBoxApi;
+}
+
+it('GraphQL request keeps lists in variables as JSON arrays', function () {
+    $history = [];
+    netBoxApiWithMockedClient($history)->graphQl(
+        'query ($ids: [ID!]) { device_list(filters: {id: {in_list: $ids}}) { id } }',
+        ['ids' => [1, 2, 3], 'filter' => ['name' => 'x', 'tags' => ['a', 'b']]]
+    );
+
+    expect((string) $history[0]['request']->getBody())->toBe(
+        '{"query":"query ($ids: [ID!]) { device_list(filters: {id: {in_list: $ids}}) { id } }",'
+        . '"variables":{"ids":[1,2,3],"filter":{"name":"x","tags":["a","b"]}}}'
+    );
+});
+
+it('GraphQL request encodes variables as JSON object even if given as list', function () {
+    $history = [];
+    netBoxApiWithMockedClient($history)->graphQl('query { device_list { id } }', ['a', 'b']);
+
+    expect(json_decode((string) $history[0]['request']->getBody())->variables)
+        ->toEqual((object) ['0' => 'a', '1' => 'b']);
+});
+
+it('GraphQL request omits empty variables', function () {
+    $history = [];
+    netBoxApiWithMockedClient($history)->graphQl('query { device_list { id } }');
+
+    expect((string) $history[0]['request']->getBody())->toBe('{"query":"query { device_list { id } }"}');
+});
