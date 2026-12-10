@@ -9,7 +9,7 @@ class NetBoxGraphQlResult
     private string $body;
     private object|null $object = null;
     private int $statusCode;
-    private bool $error = true;
+    private bool $error = false;
 
     public function __construct(
         private readonly ResponseInterface $response,
@@ -17,13 +17,13 @@ class NetBoxGraphQlResult
     {
         $this->statusCode = $this->response->getStatusCode();
         $this->body = $this->response->getBody()->getContents();
-        if (json_validate($this->body)) {
-            $this->object = json_decode($this->body);
+        $decoded = json_validate($this->body) ? json_decode($this->body) : null;
+        if (is_object($decoded)) {
+            $this->object = $decoded;
         }
 
-        if (property_exists($this->object, 'error')) {
-            $this->error = true;
-        }
+        // Kein JSON-Objekt (z.B. HTML-Fehlerseite eines Proxys) gilt ebenfalls als Fehler.
+        $this->error = $this->object === null || property_exists($this->object, 'errors');
     }
 
     public function getBody(): string
@@ -33,7 +33,8 @@ class NetBoxGraphQlResult
 
     public function getData(): object|null
     {
-        return is_object($this->object) && property_exists($this->object, 'data') ? $this->object->data : null;
+        $data = $this->object?->data ?? null;
+        return is_object($data) ? $data : null;
     }
 
     public function hasError(): bool
@@ -41,9 +42,13 @@ class NetBoxGraphQlResult
         return $this->error;
     }
 
-    public function getError(): object|null
+    /**
+     * Liefert die Liste der GraphQL-Fehler (laut Spezifikation ein Array), sonst null.
+     */
+    public function getError(): array|null
     {
-        return is_object($this->object) && property_exists($this->object, 'error') ? $this->object->error : null;
+        $errors = $this->object?->errors ?? null;
+        return is_array($errors) ? $errors : null;
     }
 
     public function getStatusCode(): int

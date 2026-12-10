@@ -2,6 +2,7 @@
 
 namespace Cis\NetBox\Tests;
 
+use Cis\NetBox\Exceptions\NetBoxInvalidTimeoutException;
 use Cis\NetBox\Exceptions\NetBoxMissingAuthenticationException;
 use Cis\NetBox\Exceptions\NetBoxMissingUrlException;
 use Cis\NetBox\Exceptions\NetBoxUrlValidationException;
@@ -23,6 +24,29 @@ it('Test API Generation throws URL exception when missing', function () {
 it('Test API Generation throws URL when wrong', function () {
     $netBoxApi = new NetBoxApi(baseUrl: 'test', apiToken: 'abc');
 })->throws(NetBoxUrlValidationException::class);
+
+it('Test Timeout defaults to 5 seconds', function () {
+    $netBoxApi = new NetBoxApi(baseUrl: 'https://netbox.example/api', apiToken: 'abc');
+    expect($netBoxApi->getTimeout())->toBe(5);
+});
+
+it('Test Timeout can be set via constructor and setter', function () {
+    $netBoxApi = new NetBoxApi(baseUrl: 'https://netbox.example/api', apiToken: 'abc', timeout: 10);
+    expect($netBoxApi->getTimeout())->toBe(10);
+
+    $netBoxApi->setTimeout(0);
+    expect($netBoxApi->getTimeout())->toBe(0);
+});
+
+it('Test Timeout throws exception when negative in constructor', function () {
+    new NetBoxApi(baseUrl: 'https://netbox.example/api', apiToken: 'abc', timeout: -1);
+})->throws(NetBoxInvalidTimeoutException::class);
+
+it('Test Timeout keeps previous value when setter gets negative value', function () {
+    $netBoxApi = new NetBoxApi(baseUrl: 'https://netbox.example/api', apiToken: 'abc', timeout: 7);
+    expect(fn () => $netBoxApi->setTimeout(-1))->toThrow(NetBoxInvalidTimeoutException::class)
+        ->and($netBoxApi->getTimeout())->toBe(7);
+});
 
 it('Test API Generation', function () {
     $netBoxApi = new NetBoxApi(baseUrl: NETBOX_API_URL, apiToken: NETBOX_TOKEN);

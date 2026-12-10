@@ -9,6 +9,8 @@ use Cis\NetBox\Exceptions\NetBoxMissingAuthenticationException;
 use Cis\NetBox\Exceptions\NetBoxMissingUrlException;
 use Cis\NetBox\Exceptions\NetBoxUrlValidationException;
 use Cis\NetBox\Exceptions\NetBoxInvalidV2TokenFormatException;
+use Cis\NetBox\Exceptions\NetBoxInvalidTimeoutException;
+use Cis\NetBox\Interfaces\HandlesTimeout;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
@@ -16,7 +18,7 @@ use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\ResponseInterface;
 
-class NetBoxApi
+class NetBoxApi implements HandlesTimeout
 {
     use NetBoxApiEndpoints;
 
@@ -25,17 +27,20 @@ class NetBoxApi
     private string $lastError = '';
     private int $limit = 50;
     private bool $autoPagination = false;
+    private int $timeout;
 
     /**
      * @throws NetBoxMissingAuthenticationException
      * @throws NetBoxMissingUrlException
      * @throws NetBoxUrlValidationException
      * @throws NetBoxInvalidV2TokenFormatException
+     * @throws NetBoxInvalidTimeoutException
      */
     public function __construct(
         protected string|null   $baseUrl = null,
         protected string|null   $apiToken = null,
         protected readonly bool $verifySsl = true,
+        int $timeout = 5,
     ) {
         $this->apiToken = NetBoxToken::toAuthorizationHeader($this->apiToken);
 
@@ -51,17 +56,7 @@ class NetBoxApi
             throw new NetBoxUrlValidationException();
         }
 
-        $this->client = new Client([
-            'base_uri' => $this->baseUrl,
-            'timeout' => 5,
-            'allow_redirects' => ['track_redirects' => true],
-            'verify' => $this->verifySsl,
-            'headers' => [
-                'authorization' => $this->apiToken,
-                'content-type' => 'application/json',
-                'accept' => 'application/json; indent=4'
-            ]
-        ]);
+        $this->initClient($timeout);
     }
 
     public function getBaseUrl(): string
@@ -224,6 +219,19 @@ class NetBoxApi
         return $this->autoPagination;
     }
 
+    public function getTimeout(): int
+    {
+        return $this->timeout;
+    }
+
+    /**
+     * @throws NetBoxInvalidTimeoutException
+     */
+    public function setTimeout(int $timeout): void
+    {
+        $this->initClient($timeout);
+    }
+
     private function resetError(): void
     {
         $this->error = false;
@@ -245,5 +253,31 @@ class NetBoxApi
         }
 
         return null;
+    }
+
+    /**
+     * Guzzle-Clients sind unveränderlich, daher wird bei einer Timeout-Änderung ein neuer Client erzeugt.
+     * Ein Timeout von 0 bedeutet bei Guzzle: unbegrenzt warten.
+     *
+     * @throws NetBoxInvalidTimeoutException
+     */
+    private function initClient(int $timeout): void
+    {
+        if ($timeout < 0) {
+            throw new NetBoxInvalidTimeoutException();
+        }
+
+        $this->timeout = $timeout;
+        $this->client = new Client([
+            'base_uri' => $this->baseUrl,
+            'timeout' => $timeout,
+            'allow_redirects' => ['track_redirects' => true],
+            'verify' => $this->verifySsl,
+            'headers' => [
+                'authorization' => $this->apiToken,
+                'content-type' => 'application/json',
+                'accept' => 'application/json; indent=4'
+            ]
+        ]);
     }
 }
